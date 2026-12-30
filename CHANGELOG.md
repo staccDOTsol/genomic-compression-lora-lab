@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-30T02:37Z
+- Add `genome_plant.py` (Parts 1+2 OpenWorm *C. elegans* `M=428` compact genome generator and graph-match script) for full end-to-end reproducibility.
+- Changed files: `genome_plant.py` (added), `README.md`, `CHANGELOG.md`, `SHA256SUMS.txt` (all previously audited files untouched).
+- Verification: hygiene clean (zero em/en-dashes, zero forbidden strings); `SHA256SUMS.txt` recomputed (`26/26 OK`).
+
 ## 2026-12-30T02:35Z
 - Initial public release of `genomic-compression-lora-lab` combining:
   - OpenWorm *C. elegans* (`M=428`, `E_chem=4,601`, `E_gap=1,257`) compact developmental genome (`genome_dna.bin` `4,762 B` raw / `2,659 B` zlib, `307.74x` vs dense `float32`), diploid parent pair (`9,524 B`), graph-match benchmarks, and `rank x noise` sweep.
