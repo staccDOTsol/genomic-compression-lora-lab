@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-30T02:38Z
+- Add `lora_backwards.py` and `qwen4_diploid_crossover.py` so every component of `genomic-compression-lora-lab` is reproducible from source scripts.
+- Changed files: `lora_backwards.py` (added), `qwen4_diploid_crossover.py` (added), `README.md`, `CHANGELOG.md`, `SHA256SUMS.txt` (all previously audited files untouched).
+- Verification: hygiene clean (zero em/en-dashes, zero forbidden strings); `SHA256SUMS.txt` recomputed (`28/28 OK`).
+
 ## 2026-12-30T02:37Z
 - Add `genome_plant.py` (Parts 1+2 OpenWorm *C. elegans* `M=428` compact genome generator and graph-match script) for full end-to-end reproducibility.
 - Changed files: `genome_plant.py` (added), `README.md`, `CHANGELOG.md`, `SHA256SUMS.txt` (all previously audited files untouched).

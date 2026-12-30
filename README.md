@@ -46,6 +46,7 @@ Author: `Jarett Dunn (@staccoverflow)`
 - `PART3_RESULTS.md`: full numerical tables for Part 3, Arm `(F)`, plasticity BFS/DFS, surprise-gated meta-plasticity, and real *C. elegans* `M=428`.
 - `REAL_LORA_BACKWARDS_RESULTS.md`: full numerical tables for inverse compression of real public LLM LoRAs vs equal-bytes truncated SVD.
 - `genome_plant.py`: Parts 1+2 OpenWorm *C. elegans* (`M=428`) compact `< 10 KB` genome builder, family birth, and graph-match/sweep script.
+- `lora_backwards.py`, `qwen4_diploid_crossover.py`: inverse compression and diploid crossover scripts for real public LLM LoRAs.
 - `lifespan_ablation.py`, `plasticity_search.py`, `metaplasticity_test.py`, `celegans_real_428_benchmark.py`: standalone Python (`numpy` + stdlib) benchmark scripts.
 - `genome_dna.bin`, `genome_parent_A.bin`, `genome_parent_B.bin`, `genome_dna_meta.json`, `graph_match_report.json`, `phase2_rank_noise_sweep.json`.
 - `real_lora_backwards_results.json`, `qwen4_diploid_crossover_results.json`.
