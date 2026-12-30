@@ -40,6 +40,12 @@ Author: `Jarett Dunn (@staccoverflow)`
   - Honest SVD wins / losses preserved: `qwen25_coder_05b_edgeai` `q_proj k=2` (`0.0573` vs `0.0672`), `WHISPER encoder_attn` (`5/6` losses).
   - `Qwen4-35B-A3B` diploid crossover (`qwen4_diploid_crossover_results.json`): `0.9825`/`0.9659` continuous, `0.8670`/`0.6162` discrete.
 
+### 5. [Phase 3 | Aligned crossover and equal-byte codecs](PHASE3_RESULTS.md)
+
+- Procrustes alignment improved joint-compressed Qwen midpoint cosine from **0.111389 to 0.180996** in aggregate. It lost to the rank-4 midpoint control (**0.202304**) on all 168 paired projections. The pinned Phase 2 configs declare different base checkpoints (base and Instruct). This comparison measures delta geometry only.
+- At **206,312 B**, joint sharing beat SVD on mean cosine with fixed family budgets (0.151723 vs 0.147444) and lost to pooled SVD (0.293754), which dropped every MLP update. The int8 packets round-trip exactly. Reconstruction of the original updates is lossy.
+- On held-out OpenWorm chemical links, alignment raised average precision from **0.172044 to 0.175603** but lost to the rank-4 mean (**0.183468**) in all five folds. Behavioral `F_drift` recovery remains untested.
+
 ## Repository Contents
 
 - `DESIGN.md`: architecture spec (Arrow-as-genetic-LoRA primitive, paired rank-1 crossover, SHA-256 content-addressed birth).
@@ -52,11 +58,16 @@ Author: `Jarett Dunn (@staccoverflow)`
 - `genome_dna.bin`, `genome_parent_A.bin`, `genome_parent_B.bin`, `genome_dna_meta.json`, `graph_match_report.json`, `phase2_rank_noise_sweep.json`.
 - `real_lora_backwards_results.json`, `qwen4_diploid_crossover_results.json`.
 - `outputs/*.json`: full raw experimental outputs for every table row.
-- `SHA256SUMS.txt`: SHA-256 checksums for all tracked files.
+- `SHA256SUMS.txt`: SHA-256 checksums for project files except the manifest itself.
 
 ## Reproducing
 
 ```bash
+# Phase 3, pinned public inputs, Python 3.14+ with stdlib Zstandard and NumPy
+python3 -B phase3.py --verify
+python3 -B phase3_connectome.py --verify
+sha256sum --strict --check SHA256SUMS.txt
+
 # Evolved M=64 family (7 arms including paired rank-1 genetic-LoRA crossover)
 python3 lifespan_ablation.py --n-neurons 64 --n-seeds 16 --out-json outputs/lifespan_results_v3_lora64.json
 
