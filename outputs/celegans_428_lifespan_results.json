@@ -1,0 +1,304 @@
+{
+  "meta": {
+    "n_neurons": 428,
+    "n_seeds": 16,
+    "n_sensory_L": 38,
+    "n_sensory_R": 35,
+    "n_motor_L": 113,
+    "n_motor_R": 110,
+    "n_inter": 114,
+    "genome_bytes": 4762,
+    "genome_zlib_bytes": 2659,
+    "parent_A_bytes": 4762,
+    "parent_B_bytes": 4762,
+    "pair_bytes": 9524,
+    "dense_chem_plus_gap_f32_bytes": 1465472,
+    "compression_ratio_vs_dense_f32": 307.74,
+    "pair_compression_ratio_vs_dense_f32": 153.87,
+    "lora_birth_hashes_sample": [
+      "983ddb4c9042d28992c101893c165df0be1395d22877f8ed61e7de059d4a42e3",
+      "fe4dedf201d8b6e03a0db6a25e7ce996273e02078b9207b305caeee9042b00d9",
+      "18f5a4c74b57e98a81b25af8c81de2116cc3f51742014061b2cdb66e2df6a224",
+      "1afc9fdcf05498f7cb35a133ba7b61cdb49a3124d46f2a9983bd98396e836320"
+    ],
+    "runtime_sec": 406.502
+  },
+  "scenarios": {
+    "sensor_swap": {
+      "REAL_static": {
+        "pre_score_mean": -0.03956765655914517,
+        "pre_score_std": 0.054673529295401986,
+        "post_late_mean": -0.0765525808131696,
+        "post_late_std": 0.1029501329636597,
+        "pre_foods_mean": 0.5,
+        "post_foods_mean": 2.0,
+        "post_foods_std": 1.5811388300841898,
+        "pos_steady_frac": 0.0
+      },
+      "REAL_meta": {
+        "pre_score_mean": -0.037975097482446256,
+        "pre_score_std": 0.04786957424681863,
+        "post_late_mean": 0.03702672986133789,
+        "post_late_std": 0.08516660168339145,
+        "pre_foods_mean": 0.6875,
+        "post_foods_mean": 2.0625,
+        "post_foods_std": 1.7842628029525247,
+        "pos_steady_frac": 0.25
+      },
+      "A_flat_rand": {
+        "pre_score_mean": -0.057947442004067644,
+        "pre_score_std": 0.09892764731523537,
+        "post_late_mean": 0.03705102410460377,
+        "post_late_std": 0.1633046527551964,
+        "pre_foods_mean": 0.4375,
+        "post_foods_mean": 1.625,
+        "post_foods_std": 1.5360257159305635,
+        "pos_steady_frac": 0.3125
+      },
+      "B_rand_3fac": {
+        "pre_score_mean": -0.012972186512660876,
+        "pre_score_std": 0.07191182624793421,
+        "post_late_mean": -0.014794422925646915,
+        "post_late_std": 0.14473893825573197,
+        "pre_foods_mean": 0.8125,
+        "post_foods_mean": 1.5625,
+        "post_foods_std": 1.1709371246996996,
+        "pos_steady_frac": 0.25
+      },
+      "C_plant_only": {
+        "pre_score_mean": -0.003939029808306328,
+        "pre_score_std": 0.07448716210254093,
+        "post_late_mean": -0.01327454566007136,
+        "post_late_std": 0.10386919008982415,
+        "pre_foods_mean": 0.5,
+        "post_foods_mean": 1.625,
+        "post_foods_std": 1.3169567191065923,
+        "pos_steady_frac": 0.1875
+      },
+      "D_plant_waves": {
+        "pre_score_mean": 0.013956732245872301,
+        "pre_score_std": 0.04464911553549603,
+        "post_late_mean": -0.017018396402612726,
+        "post_late_std": 0.09207945571025848,
+        "pre_foods_mean": 0.9375,
+        "post_foods_mean": 1.5625,
+        "post_foods_std": 1.0588171466310885,
+        "pos_steady_frac": 0.125
+      },
+      "E_clonal_low": {
+        "pre_score_mean": -0.005271576920566159,
+        "pre_score_std": 0.053096218833128844,
+        "post_late_mean": -0.025000373397206205,
+        "post_late_std": 0.10976650037234896,
+        "pre_foods_mean": 0.625,
+        "post_foods_mean": 2.0,
+        "post_foods_std": 1.620185174601965,
+        "pos_steady_frac": 0.1875
+      },
+      "E_clonal_meta": {
+        "pre_score_mean": 0.00684973752766393,
+        "pre_score_std": 0.06070351607436395,
+        "post_late_mean": 0.024309701639322053,
+        "post_late_std": 0.10408178747469504,
+        "pre_foods_mean": 0.75,
+        "post_foods_mean": 1.3125,
+        "post_foods_std": 0.7680128579652817,
+        "pos_steady_frac": 0.1875
+      },
+      "F_lora_meta": {
+        "pre_score_mean": -0.018527597025231362,
+        "pre_score_std": 0.09343489024329403,
+        "post_late_mean": -0.01174160854196655,
+        "post_late_std": 0.14331645866207038,
+        "pre_foods_mean": 0.6875,
+        "post_foods_mean": 1.5,
+        "post_foods_std": 1.0606601717798212,
+        "pos_steady_frac": 0.125
+      }
+    },
+    "polarity_inversion": {
+      "REAL_static": {
+        "pre_score_mean": -0.03956765655914517,
+        "pre_score_std": 0.054673529295401986,
+        "post_late_mean": -0.0405370641918896,
+        "post_late_std": 0.09373751874167742,
+        "pre_foods_mean": 0.5,
+        "post_foods_mean": 2.0,
+        "post_foods_std": 1.5811388300841898,
+        "pos_steady_frac": 0.0
+      },
+      "REAL_meta": {
+        "pre_score_mean": -0.037975097482446256,
+        "pre_score_std": 0.04786957424681863,
+        "post_late_mean": -0.0015147688262231278,
+        "post_late_std": 0.110769378483408,
+        "pre_foods_mean": 0.6875,
+        "post_foods_mean": 1.375,
+        "post_foods_std": 0.8569568250501305,
+        "pos_steady_frac": 0.1875
+      },
+      "A_flat_rand": {
+        "pre_score_mean": -0.057947442004067644,
+        "pre_score_std": 0.09892764731523537,
+        "post_late_mean": -0.007985340500532949,
+        "post_late_std": 0.18110133513513774,
+        "pre_foods_mean": 0.4375,
+        "post_foods_mean": 1.6875,
+        "post_foods_std": 1.4017288432503627,
+        "pos_steady_frac": 0.3125
+      },
+      "B_rand_3fac": {
+        "pre_score_mean": -0.012972186512660876,
+        "pre_score_std": 0.07191182624793421,
+        "post_late_mean": 0.09394612813812778,
+        "post_late_std": 0.11100636259220713,
+        "pre_foods_mean": 0.8125,
+        "post_foods_mean": 2.1875,
+        "post_foods_std": 1.3331705629813464,
+        "pos_steady_frac": 0.4375
+      },
+      "C_plant_only": {
+        "pre_score_mean": -0.003939029808306328,
+        "pre_score_std": 0.07448716210254093,
+        "post_late_mean": -0.012738637372778971,
+        "post_late_std": 0.10351264872747581,
+        "pre_foods_mean": 0.5,
+        "post_foods_mean": 1.625,
+        "post_foods_std": 1.3169567191065923,
+        "pos_steady_frac": 0.1875
+      },
+      "D_plant_waves": {
+        "pre_score_mean": 0.013956732245872301,
+        "pre_score_std": 0.04464911553549603,
+        "post_late_mean": -0.017026517849662658,
+        "post_late_std": 0.09205455244666853,
+        "pre_foods_mean": 0.9375,
+        "post_foods_mean": 1.5625,
+        "post_foods_std": 1.0588171466310885,
+        "pos_steady_frac": 0.125
+      },
+      "E_clonal_low": {
+        "pre_score_mean": -0.005271576920566159,
+        "pre_score_std": 0.053096218833128844,
+        "post_late_mean": 0.0009914522693323987,
+        "post_late_std": 0.10112469015113375,
+        "pre_foods_mean": 0.625,
+        "post_foods_mean": 2.0625,
+        "post_foods_std": 1.0288798520721456,
+        "pos_steady_frac": 0.1875
+      },
+      "E_clonal_meta": {
+        "pre_score_mean": 0.00684973752766393,
+        "pre_score_std": 0.06070351607436395,
+        "post_late_mean": -0.05645363398292624,
+        "post_late_std": 0.13410651304825055,
+        "pre_foods_mean": 0.75,
+        "post_foods_mean": 1.3125,
+        "post_foods_std": 1.0439558180306292,
+        "pos_steady_frac": 0.0625
+      },
+      "F_lora_meta": {
+        "pre_score_mean": -0.018527597025231362,
+        "pre_score_std": 0.09343489024329403,
+        "post_late_mean": -0.005228047309510563,
+        "post_late_std": 0.17542273834866168,
+        "pre_foods_mean": 0.6875,
+        "post_foods_mean": 2.4375,
+        "post_foods_std": 1.5799030824705673,
+        "pos_steady_frac": 0.1875
+      }
+    },
+    "lesion": {
+      "REAL_static": {
+        "pre_score_mean": -0.03956765655914517,
+        "pre_score_std": 0.054673529295401986,
+        "post_late_mean": -0.018279563726541243,
+        "post_late_std": 0.1437846846380178,
+        "pre_foods_mean": 0.5,
+        "post_foods_mean": 1.4375,
+        "post_foods_std": 0.8637671850678283,
+        "pos_steady_frac": 0.125
+      },
+      "REAL_meta": {
+        "pre_score_mean": -0.037975097482446256,
+        "pre_score_std": 0.04786957424681863,
+        "post_late_mean": 0.017861424570610476,
+        "post_late_std": 0.13925024179726855,
+        "pre_foods_mean": 0.6875,
+        "post_foods_mean": 1.3125,
+        "post_foods_std": 0.982264602843857,
+        "pos_steady_frac": 0.25
+      },
+      "A_flat_rand": {
+        "pre_score_mean": -0.057947442004067644,
+        "pre_score_std": 0.09892764731523537,
+        "post_late_mean": -0.041503534501895395,
+        "post_late_std": 0.1740823122089094,
+        "pre_foods_mean": 0.4375,
+        "post_foods_mean": 1.6875,
+        "post_foods_std": 1.0439558180306292,
+        "pos_steady_frac": 0.1875
+      },
+      "B_rand_3fac": {
+        "pre_score_mean": -0.012972186512660876,
+        "pre_score_std": 0.07191182624793421,
+        "post_late_mean": 0.04670682468206601,
+        "post_late_std": 0.12233003795089928,
+        "pre_foods_mean": 0.8125,
+        "post_foods_mean": 2.6875,
+        "post_foods_std": 2.0530084632071053,
+        "pos_steady_frac": 0.25
+      },
+      "C_plant_only": {
+        "pre_score_mean": -0.003939029808306328,
+        "pre_score_std": 0.07448716210254093,
+        "post_late_mean": 0.0385175375673468,
+        "post_late_std": 0.07420277253727964,
+        "pre_foods_mean": 0.5,
+        "post_foods_mean": 1.625,
+        "post_foods_std": 1.2686114456365274,
+        "pos_steady_frac": 0.1875
+      },
+      "D_plant_waves": {
+        "pre_score_mean": 0.013956732245872301,
+        "pre_score_std": 0.04464911553549603,
+        "post_late_mean": 0.00981899693318191,
+        "post_late_std": 0.07221459640430662,
+        "pre_foods_mean": 0.9375,
+        "post_foods_mean": 1.6875,
+        "post_foods_std": 1.1021995055342748,
+        "pos_steady_frac": 0.125
+      },
+      "E_clonal_low": {
+        "pre_score_mean": -0.005271576920566159,
+        "pre_score_std": 0.053096218833128844,
+        "post_late_mean": 0.04344570003489694,
+        "post_late_std": 0.11404466170427457,
+        "pre_foods_mean": 0.625,
+        "post_foods_mean": 1.625,
+        "post_foods_std": 1.2183492931011204,
+        "pos_steady_frac": 0.1875
+      },
+      "E_clonal_meta": {
+        "pre_score_mean": 0.00684973752766393,
+        "pre_score_std": 0.06070351607436395,
+        "post_late_mean": -0.02157922911457586,
+        "post_late_std": 0.08949946291079935,
+        "pre_foods_mean": 0.75,
+        "post_foods_mean": 1.4375,
+        "post_foods_std": 1.0588171466310885,
+        "pos_steady_frac": 0.0625
+      },
+      "F_lora_meta": {
+        "pre_score_mean": -0.018527597025231362,
+        "pre_score_std": 0.09343489024329403,
+        "post_late_mean": 0.02377967556569706,
+        "post_late_std": 0.14895702813098136,
+        "pre_foods_mean": 0.6875,
+        "post_foods_mean": 1.8125,
+        "post_foods_std": 1.6665364532466729,
+        "pos_steady_frac": 0.375
+      }
+    }
+  }
+}

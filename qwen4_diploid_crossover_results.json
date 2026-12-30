@@ -1,0 +1,90 @@
+{
+  "benchmark": "qwen4_35b_a3b_diploid_crossover",
+  "authors": "Jarett Dunn (@staccoverflow)",
+  "parents": {
+    "atomicchat_qwen4_pi": {
+      "sha256": "c88ff5e82288fc2c550847cfe57601dd81a16fc42485a880755079bb3c38b939",
+      "bytes": 410152,
+      "r": 8,
+      "lora_alpha": 16,
+      "n_layers": 2
+    },
+    "qwen4_multilingual_fix": {
+      "sha256": "44c9f9d63173599aee0dc6cde6e71a9063450079a50f1046540afb52ec2b6ba7",
+      "bytes": 18527454,
+      "r": 37,
+      "lora_alpha": 37,
+      "n_layers": 1
+    },
+    "qwen4_pi_agent": {
+      "sha256": "c1c600c2c280a81e333007e90369c3d4a97f7e75b8bf971b1409ec2614c8187a",
+      "bytes": 42427880,
+      "r": 8,
+      "lora_alpha": 16,
+      "n_layers": 310
+    }
+  },
+  "pairwise_overlaps": {
+    "atomicchat_qwen4_pi__X__qwen4_multilingual_fix": {
+      "shared_layers": 0,
+      "tests": []
+    },
+    "atomicchat_qwen4_pi__X__qwen4_pi_agent": {
+      "shared_layers": 2,
+      "tests": [
+        {
+          "layer": "layers.39.self_attn.q_proj",
+          "shape": [
+            8192,
+            2048
+          ],
+          "k_genome": 4,
+          "pair_genome_bytes": 81952,
+          "inter_parent_cosine": -0.000369,
+          "channel_crossover_n8": {
+            "cos_to_p1_mean": 0.059957,
+            "cos_to_p2_mean": 0.865226,
+            "cos_to_midpoint_mean": 0.867021,
+            "cos_to_midpoint_std": 0.262279,
+            "err_to_midpoint_mean": 1.000976
+          },
+          "convex_blend_n8": {
+            "cos_to_p1_mean": 0.08688,
+            "cos_to_p2_mean": 0.97867,
+            "cos_to_midpoint_mean": 0.982527,
+            "cos_to_midpoint_std": 0.00362,
+            "err_to_midpoint_mean": 0.302824
+          }
+        },
+        {
+          "layer": "layers.39.self_attn.v_proj",
+          "shape": [
+            512,
+            2048
+          ],
+          "k_genome": 4,
+          "pair_genome_bytes": 20512,
+          "inter_parent_cosine": -0.001166,
+          "channel_crossover_n8": {
+            "cos_to_p1_mean": 0.096118,
+            "cos_to_p2_mean": 0.608834,
+            "cos_to_midpoint_mean": 0.616201,
+            "cos_to_midpoint_std": 0.269643,
+            "err_to_midpoint_mean": 1.000224
+          },
+          "convex_blend_n8": {
+            "cos_to_p1_mean": 0.090543,
+            "cos_to_p2_mean": 0.962098,
+            "cos_to_midpoint_mean": 0.96595,
+            "cos_to_midpoint_std": 0.0014,
+            "err_to_midpoint_mean": 0.343695
+          }
+        }
+      ]
+    },
+    "qwen4_multilingual_fix__X__qwen4_pi_agent": {
+      "shared_layers": 0,
+      "tests": []
+    }
+  }
+}

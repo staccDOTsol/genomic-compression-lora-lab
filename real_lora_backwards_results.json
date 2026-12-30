@@ -1,0 +1,3747 @@
+{
+  "benchmark": "real_lora_backwards_qr_svd_v2",
+  "authors": "Jarett Dunn (@staccoverflow)",
+  "adapters": {
+    "atomicchat_qwen4_pi": {
+      "repo": "AtomicChat/Qwen4-35B-A3B-Pi-LoRA",
+      "commit_sha": "main",
+      "license": "unknown",
+      "adapter_model_sha256": "c88ff5e82288fc2c550847cfe57601dd81a16fc42485a880755079bb3c38b939",
+      "adapter_model_bytes": 410152,
+      "adapter_config": {
+        "r": 8,
+        "lora_alpha": 16,
+        "target_modules": ".*layers\\.39\\.self_attn\\.(q_proj|v_proj)$",
+        "base_model_name_or_path": "Qwen/Qwen4-35B-A3B",
+        "peft_type": "LORA"
+      },
+      "n_layers": 2,
+      "total_raw_ab_bytes": 409600,
+      "total_dense_f32_bytes": 71303168,
+      "sample_tensor_names": [
+        "base_model.model.model.layers.39.self_attn.q_proj.lora_A.weight",
+        "base_model.model.model.layers.39.self_attn.v_proj.lora_A.weight"
+      ],
+      "single_layer_benchmarks": [
+        {
+          "method": "svd_r1_f32",
+          "genome_bytes": 40960,
+          "gzip_bytes": 38011,
+          "ratio_vs_raw_ab": 0.125,
+          "ratio_vs_dense_f32": 0.00061,
+          "under_10kb": false,
+          "exact": {
+            "cosine_sim": 0.620992,
+            "rel_frob_err": 0.783817,
+            "rank_spectrum_kl": 19.171365
+          },
+          "family_n": 8,
+          "sigma_dev": 0.02,
+          "family_mean": {
+            "cosine_sim": 0.620868,
+            "rel_frob_err": 0.783915,
+            "rank_spectrum_kl": 16.006424
+          },
+          "family_std": {
+            "cosine_sim": 4e-06,
+            "rel_frob_err": 3e-06,
+            "rank_spectrum_kl": 3.5e-05
+          }
+        },
+        {
+          "method": "svd_r1_f16",
+          "genome_bytes": 20480,
+          "gzip_bytes": 18926,
+          "ratio_vs_raw_ab": 0.0625,
+          "ratio_vs_dense_f32": 0.000305,
+          "under_10kb": false,
+          "exact": {
+            "cosine_sim": 0.620992,
+            "rel_frob_err": 0.783817,
+            "rank_spectrum_kl": 19.171365
+          },
+          "family_n": 8,
+          "sigma_dev": 0.02,
+          "family_mean": {
+            "cosine_sim": 0.620867,
+            "rel_frob_err": 0.783916,
+            "rank_spectrum_kl": 16.006395
+          },
+          "family_std": {
+            "cosine_sim": 5e-06,
+            "rel_frob_err": 3e-06,
+            "rank_spectrum_kl": 1e-05
+          }
+        },
+        {
+          "method": "dna_r1_int8",
+          "genome_bytes": 10256,
+          "gzip_bytes": 9251,
+          "ratio_vs_raw_ab": 0.0313,
+          "ratio_vs_dense_f32": 0.000153,
+          "under_10kb": false,
+          "exact": {
+            "cosine_sim": 0.620949,
+            "rel_frob_err": 0.783851,
+            "rank_spectrum_kl": 19.171365
+          },
+          "family_n": 8,
+          "sigma_dev": 0.02,
+          "family_mean": {
+            "cosine_sim": 0.620823,
+            "rel_frob_err": 0.783951,
+            "rank_spectrum_kl": 16.006405
+          },
+          "family_std": {
+            "cosine_sim": 4e-06,
+            "rel_frob_err": 3e-06,
+            "rank_spectrum_kl": 1.7e-05
+          }
+        },
+        {
+          "method": "svd_r2_f16",
+          "genome_bytes": 40960,
+          "gzip_bytes": 37787,
+          "ratio_vs_raw_ab": 0.125,
+          "ratio_vs_dense_f32": 0.00061,
+          "under_10kb": false,
+          "exact": {
+            "cosine_sim": 0.716104,
+            "rel_frob_err": 0.697994,
+            "rank_spectrum_kl": 15.716475
+          },
+          "family_n": 8,
+          "sigma_dev": 0.02,
+          "family_mean": {
+            "cosine_sim": 0.715961,
+            "rel_frob_err": 0.698141,
+            "rank_spectrum_kl": 12.754553
+          },
+          "family_std": {
+            "cosine_sim": 1e-06,
+            "rel_frob_err": 1e-06,
+            "rank_spectrum_kl": 8.3e-05
+          }
+        },
+        {
+          "method": "dna_r2_int8",
+          "genome_bytes": 20496,
+          "gzip_bytes": 18043,
+          "ratio_vs_raw_ab": 0.06255,
+          "ratio_vs_dense_f32": 0.000305,
+          "under_10kb": false,
+          "exact": {
+            "cosine_sim": 0.716046,
+            "rel_frob_err": 0.698053,
+            "rank_spectrum_kl": 15.716475
+          },
+          "family_n": 8,
+          "sigma_dev": 0.02,
+          "family_mean": {
+            "cosine_sim": 0.715903,
+            "rel_frob_err": 0.6982,
+            "rank_spectrum_kl": 12.754498
+          },
+          "family_std": {
+            "cosine_sim": 3e-06,
+            "rel_frob_err": 3e-06,
+            "rank_spectrum_kl": 4.2e-05
+          }
+        },
+        {
+          "method": "dna_r4_int8",
+          "genome_bytes": 40976,
+          "gzip_bytes": 35330,
+          "ratio_vs_raw_ab": 0.12505,
+          "ratio_vs_dense_f32": 0.000611,
+          "under_10kb": false,
+          "exact": {
+            "cosine_sim": 0.857416,
+            "rel_frob_err": 0.514624,
+            "rank_spectrum_kl": 9.394345
+          },
+          "family_n": 8,
+          "sigma_dev": 0.02,
+          "family_mean": {
+            "cosine_sim": 0.857245,
+            "rel_frob_err": 0.514909,
+            "rank_spectrum_kl": 6.788328
+          },
+          "family_std": {
+            "cosine_sim": 1e-06,
+            "rel_frob_err": 3e-06,
+            "rank_spectrum_kl": 0.000107
+          }
+        },
+        {
+          "method": "dna_dct_k45_int8",
+          "genome_bytes": 2039,
+          "gzip_bytes": 1838,
+          "ratio_vs_raw_ab": 0.00622,
+          "ratio_vs_dense_f32": 3e-05,
+          "under_10kb": true,
+          "exact": {
+            "cosine_sim": 0.012849,
+            "rel_frob_err": 0.999917,
+            "rank_spectrum_kl": 0.047011
+          },
+          "family_n": 8,
+          "sigma_dev": 0.02,
+          "family_mean": {
+            "cosine_sim": 0.012847,
+            "rel_frob_err": 0.999917,
+            "rank_spectrum_kl": 0.054683
+          },
+          "family_std": {
+            "cosine_sim": 6e-06,
+            "rel_frob_err": 0.0,
+            "rank_spectrum_kl": 8e-06
+          }
+        },
+        {
+          "method": "dna_dct_k64_int8",
+          "genome_bytes": 4110,
+          "gzip_bytes": 3477,
+          "ratio_vs_raw_ab": 0.01254,
+          "ratio_vs_dense_f32": 6.1e-05,
+          "under_10kb": true,
+          "exact": {
+            "cosine_sim": 0.018982,
+            "rel_frob_err": 0.99982,
+            "rank_spectrum_kl": 0.049097
+          },
+          "family_n": 8,
+          "sigma_dev": 0.02,
+          "family_mean": {
+            "cosine_sim": 0.018978,
+            "rel_frob_err": 0.99982,
+            "rank_spectrum_kl": 0.05682
+          },
+          "family_std": {
+            "cosine_sim": 5e-06,
+            "rel_frob_err": 0.0,
+            "rank_spectrum_kl": 1e-05
+          }
+        }
+      ],
+      "cross_layer_benchmarks": []
+    },
+    "ybelkada_opt350m": {
+      "repo": "ybelkada/opt-350m-lora",
+      "commit_sha": "main",
+      "license": "unknown",
+      "adapter_model_sha256": "41a559fdb8c213a8aeaa3b3a5a97c3eddf65612e9af3b3904aaff8778c0093ac",
+      "adapter_model_bytes": 6304960,
+      "adapter_config": {
+        "r": 16,
+        "lora_alpha": 32,
+        "target_modules": [
+          "q_proj",
+          "v_proj"
+        ],
+        "base_model_name_or_path": "facebook/opt-350m",
+        "peft_type": "LORA"
+      },
+      "n_layers": 48,
+      "total_raw_ab_bytes": 6291456,
+      "total_dense_f32_bytes": 201326592,
+      "sample_tensor_names": [
+        "base_model.model.model.decoder.layers.0.self_attn.q_proj.lora_A.weight",
+        "base_model.model.model.decoder.layers.0.self_attn.v_proj.lora_A.weight",
+        "base_model.model.model.decoder.layers.1.self_attn.q_proj.lora_A.weight",
+        "base_model.model.model.decoder.layers.1.self_attn.v_proj.lora_A.weight"
+      ],
+      "single_layer_benchmarks": [
+        {
+          "method": "svd_r1_f32",
+          "genome_bytes": 8192,
+          "gzip_bytes": 291,
+          "ratio_vs_raw_ab": 0.0625,
+          "ratio_vs_dense_f32": 0.001953,
+          "under_10kb": true,
+          "exact": {
+            "cosine_sim": 0.0,
+            "rel_frob_err": 1.0,
+            "rank_spectrum_kl": 0.0
+          },
+          "family_n": 8,
+          "sigma_dev": 0.02,
+          "family_mean": {
+            "cosine_sim": 0.0,
+            "rel_frob_err": 1.0,
+            "rank_spectrum_kl": 0.0
+          },
+          "family_std": {
+            "cosine_sim": 0.0,
+            "rel_frob_err": 0.0,
+            "rank_spectrum_kl": 0.0
+          }
+        },
+        {
+          "method": "svd_r1_f16",
+          "genome_bytes": 4096,
+          "gzip_bytes": 262,
+          "ratio_vs_raw_ab": 0.03125,
+          "ratio_vs_dense_f32": 0.000977,
+          "under_10kb": true,
+          "exact": {
+            "cosine_sim": 0.0,
+            "rel_frob_err": 1.0,
+            "rank_spectrum_kl": 0.0
+          },
+          "family_n": 8,
+          "sigma_dev": 0.02,
+          "family_mean": {
+            "cosine_sim": 0.0,
+            "rel_frob_err": 1.0,
+            "rank_spectrum_kl": 0.0
+          },
+          "family_std": {
+            "cosine_sim": 0.0,
+            "rel_frob_err": 0.0,
+            "rank_spectrum_kl": 0.0
+          }
+        },
+        {
+          "method": "dna_r1_int8",
+          "genome_bytes": 2064,
+          "gzip_bytes": 35,
+          "ratio_vs_raw_ab": 0.01575,
+          "ratio_vs_dense_f32": 0.000492,
+          "under_10kb": true,
+          "exact": {
+            "cosine_sim": 0.0,
+            "rel_frob_err": 1.0,
+            "rank_spectrum_kl": 0.0
+          },
+          "family_n": 8,
+          "sigma_dev": 0.02,
+          "family_mean": {
+            "cosine_sim": 0.0,
+            "rel_frob_err": 1.0,
+            "rank_spectrum_kl": 0.0
+          },
+          "family_std": {
+            "cosine_sim": 0.0,
+            "rel_frob_err": 0.0,
+            "rank_spectrum_kl": 0.0
+          }
+        },
+        {
+          "method": "svd_r2_f16",
+          "genome_bytes": 8192,
+          "gzip_bytes": 474,
+          "ratio_vs_raw_ab": 0.0625,
+          "ratio_vs_dense_f32": 0.001953,
+          "under_10kb": true,
+          "exact": {
+            "cosine_sim": 0.0,
+            "rel_frob_err": 1.0,
+            "rank_spectrum_kl": 0.0
+          },
+          "family_n": 8,
+          "sigma_dev": 0.02,
+          "family_mean": {
+            "cosine_sim": 0.0,
+            "rel_frob_err": 1.0,
+            "rank_spectrum_kl": 0.0
+          },
+          "family_std": {
+            "cosine_sim": 0.0,
+            "rel_frob_err": 0.0,
+            "rank_spectrum_kl": 0.0
+          }
+        },
+        {
+          "method": "dna_r2_int8",
+          "genome_bytes": 4112,
+          "gzip_bytes": 42,
+          "ratio_vs_raw_ab": 0.03137,
+          "ratio_vs_dense_f32": 0.00098,
+          "under_10kb": true,
+          "exact": {
+            "cosine_sim": 0.0,
+            "rel_frob_err": 1.0,
+            "rank_spectrum_kl": 0.0
+          },
+          "family_n": 8,
+          "sigma_dev": 0.02,
+          "family_mean": {
+            "cosine_sim": 0.0,
+            "rel_frob_err": 1.0,
+            "rank_spectrum_kl": 0.0
+          },
+          "family_std": {
+            "cosine_sim": 0.0,
+            "rel_frob_err": 0.0,
+            "rank_spectrum_kl": 0.0
+          }
+        },
+        {
+          "method": "dna_r4_int8",
+          "genome_bytes": 8208,
+          "gzip_bytes": 47,
+          "ratio_vs_raw_ab": 0.06262,
+          "ratio_vs_dense_f32": 0.001957,
+          "under_10kb": true,
+          "exact": {
+            "cosine_sim": 0.0,
+            "rel_frob_err": 1.0,
+            "rank_spectrum_kl": 0.0
+          },
+          "family_n": 8,
+          "sigma_dev": 0.02,
+          "family_mean": {
+            "cosine_sim": 0.0,
+            "rel_frob_err": 1.0,
+            "rank_spectrum_kl": 0.0
+          },
+          "family_std": {
+            "cosine_sim": 0.0,
+            "rel_frob_err": 0.0,
+            "rank_spectrum_kl": 0.0
+          }
+        },
+        {
+          "method": "dna_dct_k45_int8",
+          "genome_bytes": 2039,
+          "gzip_bytes": 35,
+          "ratio_vs_raw_ab": 0.01556,
+          "ratio_vs_dense_f32": 0.000486,
+          "under_10kb": true,
+          "exact": {
+            "cosine_sim": 0.0,
+            "rel_frob_err": 1.0,
+            "rank_spectrum_kl": 0.0
+          },
+          "family_n": 8,
+          "sigma_dev": 0.02,
+          "family_mean": {
+            "cosine_sim": 0.0,
+            "rel_frob_err": 1.0,
+            "rank_spectrum_kl": 0.0
+          },
+          "family_std": {
+            "cosine_sim": 0.0,
+            "rel_frob_err": 0.0,
+            "rank_spectrum_kl": 0.0
+          }
+        },
+        {
+          "method": "dna_dct_k64_int8",
+          "genome_bytes": 4110,
+          "gzip_bytes": 41,
+          "ratio_vs_raw_ab": 0.03136,
+          "ratio_vs_dense_f32": 0.00098,
+          "under_10kb": true,
+          "exact": {
+            "cosine_sim": 0.0,
+            "rel_frob_err": 1.0,
+            "rank_spectrum_kl": 0.0
+          },
+          "family_n": 8,
+          "sigma_dev": 0.02,
+          "family_mean": {
+            "cosine_sim": 0.0,
+            "rel_frob_err": 1.0,
+            "rank_spectrum_kl": 0.0
+          },
+          "family_std": {
+            "cosine_sim": 0.0,
+            "rel_frob_err": 0.0,
+            "rank_spectrum_kl": 0.0
+          }
+        }
+      ],
+      "cross_layer_benchmarks": [
+        {
+          "proj_type": "self_attn.q_proj",
+          "shape": [
+            1024,
+            1024
+          ],
+          "n_layers": 24,
+          "k_shared": 2,
+          "genome_bytes": 4216,
+          "gzip_bytes": 48,
+          "under_10kb": true,
+          "group_raw_ab_bytes": 3145728,
+          "group_dense_f32_bytes": 100663296,
+          "ratio_vs_raw_ab": 0.00134,
+          "ratio_vs_dense_f32": 4.19e-05,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.0,
+            "rel_frob_err": 1.0,
+            "rank_spectrum_kl": 0.0
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 2,
+            "mean": {
+              "cosine_sim": 0.0,
+              "rel_frob_err": 1.0,
+              "rank_spectrum_kl": 0.0
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 1,
+            "mean": {
+              "cosine_sim": 0.0,
+              "rel_frob_err": 1.0,
+              "rank_spectrum_kl": 0.0
+            }
+          },
+          "winner_cosine": "per_layer_svd"
+        },
+        {
+          "proj_type": "self_attn.q_proj",
+          "shape": [
+            1024,
+            1024
+          ],
+          "n_layers": 24,
+          "k_shared": 4,
+          "genome_bytes": 8600,
+          "gzip_bytes": 51,
+          "under_10kb": true,
+          "group_raw_ab_bytes": 3145728,
+          "group_dense_f32_bytes": 100663296,
+          "ratio_vs_raw_ab": 0.00273,
+          "ratio_vs_dense_f32": 8.54e-05,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.0,
+            "rel_frob_err": 1.0,
+            "rank_spectrum_kl": 0.0
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 4,
+            "mean": {
+              "cosine_sim": 0.0,
+              "rel_frob_err": 1.0,
+              "rank_spectrum_kl": 0.0
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 2,
+            "mean": {
+              "cosine_sim": 0.0,
+              "rel_frob_err": 1.0,
+              "rank_spectrum_kl": 0.0
+            }
+          },
+          "winner_cosine": "per_layer_svd"
+        },
+        {
+          "proj_type": "self_attn.q_proj",
+          "shape": [
+            1024,
+            1024
+          ],
+          "n_layers": 24,
+          "k_shared": 8,
+          "genome_bytes": 17944,
+          "gzip_bytes": 62,
+          "under_10kb": false,
+          "group_raw_ab_bytes": 3145728,
+          "group_dense_f32_bytes": 100663296,
+          "ratio_vs_raw_ab": 0.0057,
+          "ratio_vs_dense_f32": 0.0001783,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.0,
+            "rel_frob_err": 1.0,
+            "rank_spectrum_kl": 0.0
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 8,
+            "mean": {
+              "cosine_sim": 0.0,
+              "rel_frob_err": 1.0,
+              "rank_spectrum_kl": 0.0
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 4,
+            "mean": {
+              "cosine_sim": 0.0,
+              "rel_frob_err": 1.0,
+              "rank_spectrum_kl": 0.0
+            }
+          },
+          "winner_cosine": "per_layer_svd"
+        },
+        {
+          "proj_type": "self_attn.v_proj",
+          "shape": [
+            1024,
+            1024
+          ],
+          "n_layers": 24,
+          "k_shared": 2,
+          "genome_bytes": 4216,
+          "gzip_bytes": 48,
+          "under_10kb": true,
+          "group_raw_ab_bytes": 3145728,
+          "group_dense_f32_bytes": 100663296,
+          "ratio_vs_raw_ab": 0.00134,
+          "ratio_vs_dense_f32": 4.19e-05,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.0,
+            "rel_frob_err": 1.0,
+            "rank_spectrum_kl": 0.0
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 2,
+            "mean": {
+              "cosine_sim": 0.0,
+              "rel_frob_err": 1.0,
+              "rank_spectrum_kl": 0.0
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 1,
+            "mean": {
+              "cosine_sim": 0.0,
+              "rel_frob_err": 1.0,
+              "rank_spectrum_kl": 0.0
+            }
+          },
+          "winner_cosine": "per_layer_svd"
+        },
+        {
+          "proj_type": "self_attn.v_proj",
+          "shape": [
+            1024,
+            1024
+          ],
+          "n_layers": 24,
+          "k_shared": 4,
+          "genome_bytes": 8600,
+          "gzip_bytes": 51,
+          "under_10kb": true,
+          "group_raw_ab_bytes": 3145728,
+          "group_dense_f32_bytes": 100663296,
+          "ratio_vs_raw_ab": 0.00273,
+          "ratio_vs_dense_f32": 8.54e-05,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.0,
+            "rel_frob_err": 1.0,
+            "rank_spectrum_kl": 0.0
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 4,
+            "mean": {
+              "cosine_sim": 0.0,
+              "rel_frob_err": 1.0,
+              "rank_spectrum_kl": 0.0
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 2,
+            "mean": {
+              "cosine_sim": 0.0,
+              "rel_frob_err": 1.0,
+              "rank_spectrum_kl": 0.0
+            }
+          },
+          "winner_cosine": "per_layer_svd"
+        },
+        {
+          "proj_type": "self_attn.v_proj",
+          "shape": [
+            1024,
+            1024
+          ],
+          "n_layers": 24,
+          "k_shared": 8,
+          "genome_bytes": 17944,
+          "gzip_bytes": 62,
+          "under_10kb": false,
+          "group_raw_ab_bytes": 3145728,
+          "group_dense_f32_bytes": 100663296,
+          "ratio_vs_raw_ab": 0.0057,
+          "ratio_vs_dense_f32": 0.0001783,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.0,
+            "rel_frob_err": 1.0,
+            "rank_spectrum_kl": 0.0
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 8,
+            "mean": {
+              "cosine_sim": 0.0,
+              "rel_frob_err": 1.0,
+              "rank_spectrum_kl": 0.0
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 4,
+            "mean": {
+              "cosine_sim": 0.0,
+              "rel_frob_err": 1.0,
+              "rank_spectrum_kl": 0.0
+            }
+          },
+          "winner_cosine": "per_layer_svd"
+        }
+      ]
+    },
+    "whisper_small_fa": {
+      "repo": "MatinAminsabouri/whisper-small-fa-lora",
+      "commit_sha": "main",
+      "license": "unknown",
+      "adapter_model_sha256": "7c3a5d6575ce027ba183e1742954200ef9728f532598a47e03553408845c21c1",
+      "adapter_model_bytes": 7098064,
+      "adapter_config": {
+        "r": 16,
+        "lora_alpha": 32,
+        "target_modules": [
+          "q_proj",
+          "v_proj"
+        ],
+        "base_model_name_or_path": "openai/whisper-small",
+        "peft_type": "LORA"
+      },
+      "n_layers": 72,
+      "total_raw_ab_bytes": 7077888,
+      "total_dense_f32_bytes": 169869312,
+      "sample_tensor_names": [
+        "base_model.model.model.decoder.layers.0.encoder_attn.q_proj.lora_A.weight",
+        "base_model.model.model.decoder.layers.0.encoder_attn.v_proj.lora_A.weight",
+        "base_model.model.model.decoder.layers.0.self_attn.q_proj.lora_A.weight",
+        "base_model.model.model.decoder.layers.0.self_attn.v_proj.lora_A.weight"
+      ],
+      "single_layer_benchmarks": [
+        {
+          "method": "svd_r1_f32",
+          "genome_bytes": 6144,
+          "gzip_bytes": 5704,
+          "ratio_vs_raw_ab": 0.0625,
+          "ratio_vs_dense_f32": 0.002604,
+          "under_10kb": true,
+          "exact": {
+            "cosine_sim": 0.861328,
+            "rel_frob_err": 0.50805,
+            "rank_spectrum_kl": 14.871681
+          },
+          "family_n": 8,
+          "sigma_dev": 0.02,
+          "family_mean": {
+            "cosine_sim": 0.861158,
+            "rel_frob_err": 0.508337,
+            "rank_spectrum_kl": 10.557006
+          },
+          "family_std": {
+            "cosine_sim": 1.9e-05,
+            "rel_frob_err": 3.2e-05,
+            "rank_spectrum_kl": 0.000164
+          }
+        },
+        {
+          "method": "svd_r1_f16",
+          "genome_bytes": 3072,
+          "gzip_bytes": 2896,
+          "ratio_vs_raw_ab": 0.03125,
+          "ratio_vs_dense_f32": 0.001302,
+          "under_10kb": true,
+          "exact": {
+            "cosine_sim": 0.861328,
+            "rel_frob_err": 0.50805,
+            "rank_spectrum_kl": 14.871681
+          },
+          "family_n": 8,
+          "sigma_dev": 0.02,
+          "family_mean": {
+            "cosine_sim": 0.861154,
+            "rel_frob_err": 0.508344,
+            "rank_spectrum_kl": 10.557169
+          },
+          "family_std": {
+            "cosine_sim": 8e-06,
+            "rel_frob_err": 1.3e-05,
+            "rank_spectrum_kl": 0.000358
+          }
+        },
+        {
+          "method": "dna_r1_int8",
+          "genome_bytes": 1552,
+          "gzip_bytes": 1485,
+          "ratio_vs_raw_ab": 0.01579,
+          "ratio_vs_dense_f32": 0.000658,
+          "under_10kb": true,
+          "exact": {
+            "cosine_sim": 0.861268,
+            "rel_frob_err": 0.508151,
+            "rank_spectrum_kl": 14.871681
+          },
+          "family_n": 8,
+          "sigma_dev": 0.02,
+          "family_mean": {
+            "cosine_sim": 0.861097,
+            "rel_frob_err": 0.50844,
+            "rank_spectrum_kl": 10.557103
+          },
+          "family_std": {
+            "cosine_sim": 1.1e-05,
+            "rel_frob_err": 1.8e-05,
+            "rank_spectrum_kl": 0.000322
+          }
+        },
+        {
+          "method": "svd_r2_f16",
+          "genome_bytes": 6144,
+          "gzip_bytes": 5718,
+          "ratio_vs_raw_ab": 0.0625,
+          "ratio_vs_dense_f32": 0.002604,
+          "under_10kb": true,
+          "exact": {
+            "cosine_sim": 0.952888,
+            "rel_frob_err": 0.303322,
+            "rank_spectrum_kl": 10.188491
+          },
+          "family_n": 8,
+          "sigma_dev": 0.02,
+          "family_mean": {
+            "cosine_sim": 0.952702,
+            "rel_frob_err": 0.303906,
+            "rank_spectrum_kl": 8.388283
+          },
+          "family_std": {
+            "cosine_sim": 5e-06,
+            "rel_frob_err": 1.5e-05,
+            "rank_spectrum_kl": 8.6e-05
+          }
+        },
+        {
+          "method": "dna_r2_int8",
+          "genome_bytes": 3088,
+          "gzip_bytes": 2788,
+          "ratio_vs_raw_ab": 0.03141,
+          "ratio_vs_dense_f32": 0.001309,
+          "under_10kb": true,
+          "exact": {
+            "cosine_sim": 0.952809,
+            "rel_frob_err": 0.30357,
+            "rank_spectrum_kl": 10.188491
+          },
+          "family_n": 8,
+          "sigma_dev": 0.02,
+          "family_mean": {
+            "cosine_sim": 0.952619,
+            "rel_frob_err": 0.304167,
+            "rank_spectrum_kl": 8.388222
+          },
+          "family_std": {
+            "cosine_sim": 9e-06,
+            "rel_frob_err": 2.8e-05,
+            "rank_spectrum_kl": 5.5e-05
+          }
+        },
+        {
+          "method": "dna_r4_int8",
+          "genome_bytes": 6160,
+          "gzip_bytes": 5198,
+          "ratio_vs_raw_ab": 0.06266,
+          "ratio_vs_dense_f32": 0.002611,
+          "under_10kb": true,
+          "exact": {
+            "cosine_sim": 0.979471,
+            "rel_frob_err": 0.201588,
+            "rank_spectrum_kl": 6.686136
+          },
+          "family_n": 8,
+          "sigma_dev": 0.02,
+          "family_mean": {
+            "cosine_sim": 0.979279,
+            "rel_frob_err": 0.202516,
+            "rank_spectrum_kl": 5.665405
+          },
+          "family_std": {
+            "cosine_sim": 4e-06,
+            "rel_frob_err": 1.7e-05,
+            "rank_spectrum_kl": 5.9e-05
+          }
+        },
+        {
+          "method": "dna_dct_k45_int8",
+          "genome_bytes": 2039,
+          "gzip_bytes": 1765,
+          "ratio_vs_raw_ab": 0.02074,
+          "ratio_vs_dense_f32": 0.000864,
+          "under_10kb": true,
+          "exact": {
+            "cosine_sim": 0.053887,
+            "rel_frob_err": 0.998547,
+            "rank_spectrum_kl": 0.031567
+          },
+          "family_n": 8,
+          "sigma_dev": 0.02,
+          "family_mean": {
+            "cosine_sim": 0.053873,
+            "rel_frob_err": 0.998548,
+            "rank_spectrum_kl": 0.03764
+          },
+          "family_std": {
+            "cosine_sim": 2.5e-05,
+            "rel_frob_err": 1e-06,
+            "rank_spectrum_kl": 6.8e-05
+          }
+        },
+        {
+          "method": "dna_dct_k64_int8",
+          "genome_bytes": 4110,
+          "gzip_bytes": 3482,
+          "ratio_vs_raw_ab": 0.04181,
+          "ratio_vs_dense_f32": 0.001742,
+          "under_10kb": true,
+          "exact": {
+            "cosine_sim": 0.083138,
+            "rel_frob_err": 0.996538,
+            "rank_spectrum_kl": 0.034692
+          },
+          "family_n": 8,
+          "sigma_dev": 0.02,
+          "family_mean": {
+            "cosine_sim": 0.083122,
+            "rel_frob_err": 0.996539,
+            "rank_spectrum_kl": 0.042595
+          },
+          "family_std": {
+            "cosine_sim": 1.8e-05,
+            "rel_frob_err": 1e-06,
+            "rank_spectrum_kl": 0.00011
+          }
+        }
+      ],
+      "cross_layer_benchmarks": [
+        {
+          "proj_type": "self_attn.q_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "n_layers": 24,
+          "k_shared": 2,
+          "genome_bytes": 3192,
+          "gzip_bytes": 2983,
+          "under_10kb": true,
+          "group_raw_ab_bytes": 2359296,
+          "group_dense_f32_bytes": 56623104,
+          "ratio_vs_raw_ab": 0.00135,
+          "ratio_vs_dense_f32": 5.64e-05,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.063793,
+            "rel_frob_err": 0.987323,
+            "rank_spectrum_kl": 14.310043
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 2,
+            "mean": {
+              "cosine_sim": 0.068568,
+              "rel_frob_err": 0.963754,
+              "rank_spectrum_kl": 1.348995
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 1,
+            "mean": {
+              "cosine_sim": 0.032852,
+              "rel_frob_err": 0.983962,
+              "rank_spectrum_kl": 0.711511
+            }
+          },
+          "winner_cosine": "per_layer_svd"
+        },
+        {
+          "proj_type": "self_attn.q_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "n_layers": 24,
+          "k_shared": 4,
+          "genome_bytes": 6552,
+          "gzip_bytes": 5952,
+          "under_10kb": true,
+          "group_raw_ab_bytes": 2359296,
+          "group_dense_f32_bytes": 56623104,
+          "ratio_vs_raw_ab": 0.00278,
+          "ratio_vs_dense_f32": 0.0001157,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.137512,
+            "rel_frob_err": 0.961612,
+            "rank_spectrum_kl": 12.585386
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 4,
+            "mean": {
+              "cosine_sim": 0.126126,
+              "rel_frob_err": 0.9404,
+              "rank_spectrum_kl": 2.899238
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 2,
+            "mean": {
+              "cosine_sim": 0.068572,
+              "rel_frob_err": 0.963747,
+              "rank_spectrum_kl": 1.348995
+            }
+          },
+          "winner_cosine": "shared_dna"
+        },
+        {
+          "proj_type": "self_attn.q_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "n_layers": 24,
+          "k_shared": 8,
+          "genome_bytes": 13848,
+          "gzip_bytes": 11923,
+          "under_10kb": false,
+          "group_raw_ab_bytes": 2359296,
+          "group_dense_f32_bytes": 56623104,
+          "ratio_vs_raw_ab": 0.00587,
+          "ratio_vs_dense_f32": 0.0002446,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.258678,
+            "rel_frob_err": 0.928978,
+            "rank_spectrum_kl": 6.9268
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 8,
+            "mean": {
+              "cosine_sim": 0.248618,
+              "rel_frob_err": 0.885878,
+              "rank_spectrum_kl": 5.866199
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 4,
+            "mean": {
+              "cosine_sim": 0.126135,
+              "rel_frob_err": 0.940389,
+              "rank_spectrum_kl": 2.899238
+            }
+          },
+          "winner_cosine": "shared_dna"
+        },
+        {
+          "proj_type": "self_attn.v_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "n_layers": 24,
+          "k_shared": 2,
+          "genome_bytes": 3192,
+          "gzip_bytes": 2955,
+          "under_10kb": true,
+          "group_raw_ab_bytes": 2359296,
+          "group_dense_f32_bytes": 56623104,
+          "ratio_vs_raw_ab": 0.00135,
+          "ratio_vs_dense_f32": 5.64e-05,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.075543,
+            "rel_frob_err": 0.979977,
+            "rank_spectrum_kl": 11.863869
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 2,
+            "mean": {
+              "cosine_sim": 0.062304,
+              "rel_frob_err": 0.969781,
+              "rank_spectrum_kl": 1.447005
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 1,
+            "mean": {
+              "cosine_sim": 0.026113,
+              "rel_frob_err": 0.990802,
+              "rank_spectrum_kl": 0.818767
+            }
+          },
+          "winner_cosine": "shared_dna"
+        },
+        {
+          "proj_type": "self_attn.v_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "n_layers": 24,
+          "k_shared": 4,
+          "genome_bytes": 6552,
+          "gzip_bytes": 5871,
+          "under_10kb": true,
+          "group_raw_ab_bytes": 2359296,
+          "group_dense_f32_bytes": 56623104,
+          "ratio_vs_raw_ab": 0.00278,
+          "ratio_vs_dense_f32": 0.0001157,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.147234,
+            "rel_frob_err": 0.963054,
+            "rank_spectrum_kl": 12.369407
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 4,
+            "mean": {
+              "cosine_sim": 0.119386,
+              "rel_frob_err": 0.947153,
+              "rank_spectrum_kl": 2.974854
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 2,
+            "mean": {
+              "cosine_sim": 0.062309,
+              "rel_frob_err": 0.969774,
+              "rank_spectrum_kl": 1.447005
+            }
+          },
+          "winner_cosine": "shared_dna"
+        },
+        {
+          "proj_type": "self_attn.v_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "n_layers": 24,
+          "k_shared": 8,
+          "genome_bytes": 13848,
+          "gzip_bytes": 12063,
+          "under_10kb": false,
+          "group_raw_ab_bytes": 2359296,
+          "group_dense_f32_bytes": 56623104,
+          "ratio_vs_raw_ab": 0.00587,
+          "ratio_vs_dense_f32": 0.0002446,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.26842,
+            "rel_frob_err": 0.926744,
+            "rank_spectrum_kl": 7.60298
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 8,
+            "mean": {
+              "cosine_sim": 0.24026,
+              "rel_frob_err": 0.892946,
+              "rank_spectrum_kl": 5.948024
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 4,
+            "mean": {
+              "cosine_sim": 0.119393,
+              "rel_frob_err": 0.947144,
+              "rank_spectrum_kl": 2.974854
+            }
+          },
+          "winner_cosine": "shared_dna"
+        },
+        {
+          "proj_type": "encoder_attn.q_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "n_layers": 12,
+          "k_shared": 2,
+          "genome_bytes": 3144,
+          "gzip_bytes": 2821,
+          "under_10kb": true,
+          "group_raw_ab_bytes": 1179648,
+          "group_dense_f32_bytes": 28311552,
+          "ratio_vs_raw_ab": 0.00267,
+          "ratio_vs_dense_f32": 0.0001111,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.133665,
+            "rel_frob_err": 0.955728,
+            "rank_spectrum_kl": 13.612827
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 2,
+            "mean": {
+              "cosine_sim": 0.152034,
+              "rel_frob_err": 0.898096,
+              "rank_spectrum_kl": 2.172259
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 1,
+            "mean": {
+              "cosine_sim": 0.071777,
+              "rel_frob_err": 0.959004,
+              "rank_spectrum_kl": 1.239307
+            }
+          },
+          "winner_cosine": "per_layer_svd"
+        },
+        {
+          "proj_type": "encoder_attn.q_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "n_layers": 12,
+          "k_shared": 4,
+          "genome_bytes": 6360,
+          "gzip_bytes": 5562,
+          "under_10kb": true,
+          "group_raw_ab_bytes": 1179648,
+          "group_dense_f32_bytes": 28311552,
+          "ratio_vs_raw_ab": 0.00539,
+          "ratio_vs_dense_f32": 0.0002246,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.266168,
+            "rel_frob_err": 0.914914,
+            "rank_spectrum_kl": 10.870703
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 4,
+            "mean": {
+              "cosine_sim": 0.269426,
+              "rel_frob_err": 0.846585,
+              "rank_spectrum_kl": 5.200435
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 2,
+            "mean": {
+              "cosine_sim": 0.152044,
+              "rel_frob_err": 0.89807,
+              "rank_spectrum_kl": 2.172259
+            }
+          },
+          "winner_cosine": "per_layer_svd"
+        },
+        {
+          "proj_type": "encoder_attn.q_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "n_layers": 12,
+          "k_shared": 8,
+          "genome_bytes": 13080,
+          "gzip_bytes": 11128,
+          "under_10kb": false,
+          "group_raw_ab_bytes": 1179648,
+          "group_dense_f32_bytes": 28311552,
+          "ratio_vs_raw_ab": 0.01109,
+          "ratio_vs_dense_f32": 0.000462,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.504185,
+            "rel_frob_err": 0.775241,
+            "rank_spectrum_kl": 6.006029
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 8,
+            "mean": {
+              "cosine_sim": 0.52765,
+              "rel_frob_err": 0.72286,
+              "rank_spectrum_kl": 11.006644
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 4,
+            "mean": {
+              "cosine_sim": 0.269444,
+              "rel_frob_err": 0.84655,
+              "rank_spectrum_kl": 5.200435
+            }
+          },
+          "winner_cosine": "per_layer_svd"
+        },
+        {
+          "proj_type": "encoder_attn.v_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "n_layers": 12,
+          "k_shared": 2,
+          "genome_bytes": 3144,
+          "gzip_bytes": 3013,
+          "under_10kb": true,
+          "group_raw_ab_bytes": 1179648,
+          "group_dense_f32_bytes": 28311552,
+          "ratio_vs_raw_ab": 0.00267,
+          "ratio_vs_dense_f32": 0.0001111,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.163192,
+            "rel_frob_err": 0.881446,
+            "rank_spectrum_kl": 5.859714
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 2,
+            "mean": {
+              "cosine_sim": 0.144351,
+              "rel_frob_err": 0.913763,
+              "rank_spectrum_kl": 2.434064
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 1,
+            "mean": {
+              "cosine_sim": 0.066894,
+              "rel_frob_err": 0.966362,
+              "rank_spectrum_kl": 1.38649
+            }
+          },
+          "winner_cosine": "shared_dna"
+        },
+        {
+          "proj_type": "encoder_attn.v_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "n_layers": 12,
+          "k_shared": 4,
+          "genome_bytes": 6360,
+          "gzip_bytes": 5711,
+          "under_10kb": true,
+          "group_raw_ab_bytes": 1179648,
+          "group_dense_f32_bytes": 28311552,
+          "ratio_vs_raw_ab": 0.00539,
+          "ratio_vs_dense_f32": 0.0002246,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.252888,
+            "rel_frob_err": 0.837288,
+            "rank_spectrum_kl": 8.107985
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 4,
+            "mean": {
+              "cosine_sim": 0.268513,
+              "rel_frob_err": 0.851101,
+              "rank_spectrum_kl": 5.170173
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 2,
+            "mean": {
+              "cosine_sim": 0.14436,
+              "rel_frob_err": 0.913744,
+              "rank_spectrum_kl": 2.434064
+            }
+          },
+          "winner_cosine": "per_layer_svd"
+        },
+        {
+          "proj_type": "encoder_attn.v_proj",
+          "shape": [
+            768,
+            768
+          ],
+          "n_layers": 12,
+          "k_shared": 8,
+          "genome_bytes": 13080,
+          "gzip_bytes": 11306,
+          "under_10kb": false,
+          "group_raw_ab_bytes": 1179648,
+          "group_dense_f32_bytes": 28311552,
+          "ratio_vs_raw_ab": 0.01109,
+          "ratio_vs_dense_f32": 0.000462,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.466686,
+            "rel_frob_err": 0.754767,
+            "rank_spectrum_kl": 7.267741
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 8,
+            "mean": {
+              "cosine_sim": 0.559374,
+              "rel_frob_err": 0.662626,
+              "rank_spectrum_kl": 9.512256
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 4,
+            "mean": {
+              "cosine_sim": 0.26853,
+              "rel_frob_err": 0.851071,
+              "rank_spectrum_kl": 5.170173
+            }
+          },
+          "winner_cosine": "per_layer_svd"
+        }
+      ]
+    },
+    "qwen25_coder_05b_edgeai": {
+      "repo": "eoinedge/edgeai-docs-qwen2.5-coder-0.5b-lora",
+      "commit_sha": "a735a51018d950b05b1dd1c5560b008ecf74bd07",
+      "license": "apache-2.0",
+      "adapter_model_sha256": "a0a76fc6979e968d4aa602c707334dddeb60bee864ea77451c5217c8b34050c8",
+      "adapter_model_bytes": 2175168,
+      "adapter_config": {
+        "r": 8,
+        "lora_alpha": 32,
+        "target_modules": [
+          "q_proj",
+          "v_proj"
+        ],
+        "base_model_name_or_path": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+        "peft_type": "LORA"
+      },
+      "n_layers": 48,
+      "total_raw_ab_bytes": 2162688,
+      "total_dense_f32_bytes": 88080384,
+      "sample_tensor_names": [
+        "base_model.model.model.layers.0.self_attn.q_proj.lora_A.weight",
+        "base_model.model.model.layers.0.self_attn.v_proj.lora_A.weight",
+        "base_model.model.model.layers.1.self_attn.q_proj.lora_A.weight",
+        "base_model.model.model.layers.1.self_attn.v_proj.lora_A.weight"
+      ],
+      "single_layer_benchmarks": [
+        {
+          "method": "svd_r1_f32",
+          "genome_bytes": 7168,
+          "gzip_bytes": 6686,
+          "ratio_vs_raw_ab": 0.125,
+          "ratio_vs_dense_f32": 0.002232,
+          "under_10kb": true,
+          "exact": {
+            "cosine_sim": 0.864797,
+            "rel_frob_err": 0.502122,
+            "rank_spectrum_kl": 13.302861
+          },
+          "family_n": 8,
+          "sigma_dev": 0.02,
+          "family_mean": {
+            "cosine_sim": 0.864619,
+            "rel_frob_err": 0.502427,
+            "rank_spectrum_kl": 8.130985
+          },
+          "family_std": {
+            "cosine_sim": 9e-06,
+            "rel_frob_err": 1.6e-05,
+            "rank_spectrum_kl": 0.000268
+          }
+        },
+        {
+          "method": "svd_r1_f16",
+          "genome_bytes": 3584,
+          "gzip_bytes": 3372,
+          "ratio_vs_raw_ab": 0.0625,
+          "ratio_vs_dense_f32": 0.001116,
+          "under_10kb": true,
+          "exact": {
+            "cosine_sim": 0.864797,
+            "rel_frob_err": 0.502122,
+            "rank_spectrum_kl": 13.302861
+          },
+          "family_n": 8,
+          "sigma_dev": 0.02,
+          "family_mean": {
+            "cosine_sim": 0.864623,
+            "rel_frob_err": 0.502422,
+            "rank_spectrum_kl": 8.130963
+          },
+          "family_std": {
+            "cosine_sim": 1.2e-05,
+            "rel_frob_err": 2.1e-05,
+            "rank_spectrum_kl": 0.000161
+          }
+        },
+        {
+          "method": "dna_r1_int8",
+          "genome_bytes": 1808,
+          "gzip_bytes": 1728,
+          "ratio_vs_raw_ab": 0.03153,
+          "ratio_vs_dense_f32": 0.000563,
+          "under_10kb": true,
+          "exact": {
+            "cosine_sim": 0.864744,
+            "rel_frob_err": 0.502213,
+            "rank_spectrum_kl": 13.302861
+          },
+          "family_n": 8,
+          "sigma_dev": 0.02,
+          "family_mean": {
+            "cosine_sim": 0.864572,
+            "rel_frob_err": 0.502509,
+            "rank_spectrum_kl": 8.130864
+          },
+          "family_std": {
+            "cosine_sim": 1.1e-05,
+            "rel_frob_err": 2e-05,
+            "rank_spectrum_kl": 0.000136
+          }
+        },
+        {
+          "method": "svd_r2_f16",
+          "genome_bytes": 7168,
+          "gzip_bytes": 6685,
+          "ratio_vs_raw_ab": 0.125,
+          "ratio_vs_dense_f32": 0.002232,
+          "under_10kb": true,
+          "exact": {
+            "cosine_sim": 0.95686,
+            "rel_frob_err": 0.290548,
+            "rank_spectrum_kl": 7.689117
+          },
+          "family_n": 8,
+          "sigma_dev": 0.02,
+          "family_mean": {
+            "cosine_sim": 0.956675,
+            "rel_frob_err": 0.29116,
+            "rank_spectrum_kl": 4.740265
+          },
+          "family_std": {
+            "cosine_sim": 1.1e-05,
+            "rel_frob_err": 3.5e-05,
+            "rank_spectrum_kl": 0.00014
+          }
+        },
+        {
+          "method": "dna_r2_int8",
+          "genome_bytes": 3600,
+          "gzip_bytes": 3260,
+          "ratio_vs_raw_ab": 0.06278,
+          "ratio_vs_dense_f32": 0.001121,
+          "under_10kb": true,
+          "exact": {
+            "cosine_sim": 0.95679,
+            "rel_frob_err": 0.290781,
+            "rank_spectrum_kl": 7.689117
+          },
+          "family_n": 8,
+          "sigma_dev": 0.02,
+          "family_mean": {
+            "cosine_sim": 0.956602,
+            "rel_frob_err": 0.291397,
+            "rank_spectrum_kl": 4.740301
+          },
+          "family_std": {
+            "cosine_sim": 6e-06,
+            "rel_frob_err": 1.9e-05,
+            "rank_spectrum_kl": 0.000307
+          }
+        },
+        {
+          "method": "dna_r4_int8",
+          "genome_bytes": 7184,
+          "gzip_bytes": 6107,
+          "ratio_vs_raw_ab": 0.12528,
+          "ratio_vs_dense_f32": 0.002237,
+          "under_10kb": true,
+          "exact": {
+            "cosine_sim": 0.990905,
+            "rel_frob_err": 0.134562,
+            "rank_spectrum_kl": 3.242938
+          },
+          "family_n": 8,
+          "sigma_dev": 0.02,
+          "family_mean": {
+            "cosine_sim": 0.990707,
+            "rel_frob_err": 0.136011,
+            "rank_spectrum_kl": 2.150198
+          },
+          "family_std": {
+            "cosine_sim": 3e-06,
+            "rel_frob_err": 1.9e-05,
+            "rank_spectrum_kl": 8.7e-05
+          }
+        },
+        {
+          "method": "dna_dct_k45_int8",
+          "genome_bytes": 2039,
+          "gzip_bytes": 1742,
+          "ratio_vs_raw_ab": 0.03556,
+          "ratio_vs_dense_f32": 0.000635,
+          "under_10kb": true,
+          "exact": {
+            "cosine_sim": 0.050773,
+            "rel_frob_err": 0.99871,
+            "rank_spectrum_kl": 0.03287
+          },
+          "family_n": 8,
+          "sigma_dev": 0.02,
+          "family_mean": {
+            "cosine_sim": 0.050751,
+            "rel_frob_err": 0.998711,
+            "rank_spectrum_kl": 0.043478
+          },
+          "family_std": {
+            "cosine_sim": 1.9e-05,
+            "rel_frob_err": 1e-06,
+            "rank_spectrum_kl": 4.9e-05
+          }
+        },
+        {
+          "method": "dna_dct_k64_int8",
+          "genome_bytes": 4110,
+          "gzip_bytes": 3237,
+          "ratio_vs_raw_ab": 0.07167,
+          "ratio_vs_dense_f32": 0.00128,
+          "under_10kb": true,
+          "exact": {
+            "cosine_sim": 0.085818,
+            "rel_frob_err": 0.996311,
+            "rank_spectrum_kl": 0.060156
+          },
+          "family_n": 8,
+          "sigma_dev": 0.02,
+          "family_mean": {
+            "cosine_sim": 0.085801,
+            "rel_frob_err": 0.996312,
+            "rank_spectrum_kl": 0.070955
+          },
+          "family_std": {
+            "cosine_sim": 2.2e-05,
+            "rel_frob_err": 2e-06,
+            "rank_spectrum_kl": 7.3e-05
+          }
+        }
+      ],
+      "cross_layer_benchmarks": [
+        {
+          "proj_type": "self_attn.q_proj",
+          "shape": [
+            896,
+            896
+          ],
+          "n_layers": 24,
+          "k_shared": 2,
+          "genome_bytes": 3704,
+          "gzip_bytes": 3420,
+          "under_10kb": true,
+          "group_raw_ab_bytes": 1376256,
+          "group_dense_f32_bytes": 77070336,
+          "ratio_vs_raw_ab": 0.00269,
+          "ratio_vs_dense_f32": 4.81e-05,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.057287,
+            "rel_frob_err": 0.978551,
+            "rank_spectrum_kl": 9.756065
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 2,
+            "mean": {
+              "cosine_sim": 0.067211,
+              "rel_frob_err": 0.965232,
+              "rank_spectrum_kl": 1.256056
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 1,
+            "mean": {
+              "cosine_sim": 0.036033,
+              "rel_frob_err": 0.979255,
+              "rank_spectrum_kl": 0.554286
+            }
+          },
+          "winner_cosine": "per_layer_svd"
+        },
+        {
+          "proj_type": "self_attn.q_proj",
+          "shape": [
+            896,
+            896
+          ],
+          "n_layers": 24,
+          "k_shared": 4,
+          "genome_bytes": 7576,
+          "gzip_bytes": 6699,
+          "under_10kb": true,
+          "group_raw_ab_bytes": 1376256,
+          "group_dense_f32_bytes": 77070336,
+          "ratio_vs_raw_ab": 0.0055,
+          "ratio_vs_dense_f32": 9.83e-05,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.131498,
+            "rel_frob_err": 0.954094,
+            "rank_spectrum_kl": 13.819059
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 4,
+            "mean": {
+              "cosine_sim": 0.123143,
+              "rel_frob_err": 0.943591,
+              "rank_spectrum_kl": 2.787476
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 2,
+            "mean": {
+              "cosine_sim": 0.067214,
+              "rel_frob_err": 0.965226,
+              "rank_spectrum_kl": 1.256056
+            }
+          },
+          "winner_cosine": "shared_dna"
+        },
+        {
+          "proj_type": "self_attn.q_proj",
+          "shape": [
+            896,
+            896
+          ],
+          "n_layers": 24,
+          "k_shared": 8,
+          "genome_bytes": 15896,
+          "gzip_bytes": 13502,
+          "under_10kb": false,
+          "group_raw_ab_bytes": 1376256,
+          "group_dense_f32_bytes": 77070336,
+          "ratio_vs_raw_ab": 0.01155,
+          "ratio_vs_dense_f32": 0.0002063,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.243195,
+            "rel_frob_err": 0.931929,
+            "rank_spectrum_kl": 5.540143
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 8,
+            "mean": {
+              "cosine_sim": 0.22158,
+              "rel_frob_err": 0.911029,
+              "rank_spectrum_kl": 6.016472
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 4,
+            "mean": {
+              "cosine_sim": 0.123151,
+              "rel_frob_err": 0.943582,
+              "rank_spectrum_kl": 2.787476
+            }
+          },
+          "winner_cosine": "shared_dna"
+        },
+        {
+          "proj_type": "self_attn.v_proj",
+          "shape": [
+            128,
+            896
+          ],
+          "n_layers": 24,
+          "k_shared": 2,
+          "genome_bytes": 2168,
+          "gzip_bytes": 2013,
+          "under_10kb": true,
+          "group_raw_ab_bytes": 786432,
+          "group_dense_f32_bytes": 11010048,
+          "ratio_vs_raw_ab": 0.00276,
+          "ratio_vs_dense_f32": 0.0001969,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.081069,
+            "rel_frob_err": 0.966714,
+            "rank_spectrum_kl": 6.770114
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 2,
+            "mean": {
+              "cosine_sim": 0.044767,
+              "rel_frob_err": 0.986818,
+              "rank_spectrum_kl": 1.663785
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 1,
+            "mean": {
+              "cosine_sim": 0.020538,
+              "rel_frob_err": 0.994587,
+              "rank_spectrum_kl": 0.85636
+            }
+          },
+          "winner_cosine": "shared_dna"
+        },
+        {
+          "proj_type": "self_attn.v_proj",
+          "shape": [
+            128,
+            896
+          ],
+          "n_layers": 24,
+          "k_shared": 4,
+          "genome_bytes": 4504,
+          "gzip_bytes": 3982,
+          "under_10kb": true,
+          "group_raw_ab_bytes": 786432,
+          "group_dense_f32_bytes": 11010048,
+          "ratio_vs_raw_ab": 0.00573,
+          "ratio_vs_dense_f32": 0.0004091,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.134472,
+            "rel_frob_err": 0.934214,
+            "rank_spectrum_kl": 8.463304
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 4,
+            "mean": {
+              "cosine_sim": 0.09509,
+              "rel_frob_err": 0.969865,
+              "rank_spectrum_kl": 3.262376
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 2,
+            "mean": {
+              "cosine_sim": 0.044769,
+              "rel_frob_err": 0.986816,
+              "rank_spectrum_kl": 1.663785
+            }
+          },
+          "winner_cosine": "shared_dna"
+        },
+        {
+          "proj_type": "self_attn.v_proj",
+          "shape": [
+            128,
+            896
+          ],
+          "n_layers": 24,
+          "k_shared": 8,
+          "genome_bytes": 9752,
+          "gzip_bytes": 8053,
+          "under_10kb": true,
+          "group_raw_ab_bytes": 786432,
+          "group_dense_f32_bytes": 11010048,
+          "ratio_vs_raw_ab": 0.0124,
+          "ratio_vs_dense_f32": 0.0008857,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.217546,
+            "rel_frob_err": 0.89612,
+            "rank_spectrum_kl": 5.640417
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 9,
+            "mean": {
+              "cosine_sim": 0.212572,
+              "rel_frob_err": 0.933405,
+              "rank_spectrum_kl": 7.352542
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 4,
+            "mean": {
+              "cosine_sim": 0.095095,
+              "rel_frob_err": 0.969862,
+              "rank_spectrum_kl": 3.262376
+            }
+          },
+          "winner_cosine": "shared_dna"
+        }
+      ]
+    },
+    "qwen25_05b_human_choice": {
+      "repo": "EthanChen72/human-choice-qwen2.5-0.5b-lora",
+      "commit_sha": "ca26d7639ce01394e21761ce5aaf37f4aecc5ab0",
+      "license": "apache-2.0",
+      "adapter_model_sha256": "fa79d83c669d70d099717f2d12149f38ba3a854995bf161b79c9928676905a53",
+      "adapter_model_bytes": 35237104,
+      "adapter_config": {
+        "r": 16,
+        "lora_alpha": 32,
+        "target_modules": [
+          "q_proj",
+          "down_proj",
+          "o_proj",
+          "gate_proj",
+          "k_proj",
+          "v_proj",
+          "up_proj"
+        ],
+        "base_model_name_or_path": "Qwen/Qwen2.5-0.5B",
+        "peft_type": "LORA"
+      },
+      "n_layers": 168,
+      "total_raw_ab_bytes": 35192832,
+      "total_dense_f32_bytes": 1431306240,
+      "sample_tensor_names": [
+        "base_model.model.model.layers.0.mlp.down_proj.lora_A.weight",
+        "base_model.model.model.layers.0.mlp.gate_proj.lora_A.weight",
+        "base_model.model.model.layers.0.mlp.up_proj.lora_A.weight",
+        "base_model.model.model.layers.0.self_attn.k_proj.lora_A.weight"
+      ],
+      "single_layer_benchmarks": [
+        {
+          "method": "svd_r1_f32",
+          "genome_bytes": 23040,
+          "gzip_bytes": 21418,
+          "ratio_vs_raw_ab": 0.0625,
+          "ratio_vs_dense_f32": 0.001322,
+          "under_10kb": false,
+          "exact": {
+            "cosine_sim": 0.74504,
+            "rel_frob_err": 0.66702,
+            "rank_spectrum_kl": 18.50261
+          },
+          "family_n": 8,
+          "sigma_dev": 0.02,
+          "family_mean": {
+            "cosine_sim": 0.744894,
+            "rel_frob_err": 0.667183,
+            "rank_spectrum_kl": 15.937981
+          },
+          "family_std": {
+            "cosine_sim": 8e-06,
+            "rel_frob_err": 8e-06,
+            "rank_spectrum_kl": 5.2e-05
+          }
+        },
+        {
+          "method": "svd_r1_f16",
+          "genome_bytes": 11520,
+          "gzip_bytes": 10702,
+          "ratio_vs_raw_ab": 0.03125,
+          "ratio_vs_dense_f32": 0.000661,
+          "under_10kb": false,
+          "exact": {
+            "cosine_sim": 0.74504,
+            "rel_frob_err": 0.66702,
+            "rank_spectrum_kl": 18.50261
+          },
+          "family_n": 8,
+          "sigma_dev": 0.02,
+          "family_mean": {
+            "cosine_sim": 0.744893,
+            "rel_frob_err": 0.667184,
+            "rank_spectrum_kl": 15.937971
+          },
+          "family_std": {
+            "cosine_sim": 6e-06,
+            "rel_frob_err": 6e-06,
+            "rank_spectrum_kl": 4.8e-05
+          }
+        },
+        {
+          "method": "dna_r1_int8",
+          "genome_bytes": 5776,
+          "gzip_bytes": 5405,
+          "ratio_vs_raw_ab": 0.01567,
+          "ratio_vs_dense_f32": 0.000331,
+          "under_10kb": true,
+          "exact": {
+            "cosine_sim": 0.745003,
+            "rel_frob_err": 0.667061,
+            "rank_spectrum_kl": 18.50261
+          },
+          "family_n": 8,
+          "sigma_dev": 0.02,
+          "family_mean": {
+            "cosine_sim": 0.744859,
+            "rel_frob_err": 0.667223,
+            "rank_spectrum_kl": 15.937949
+          },
+          "family_std": {
+            "cosine_sim": 7e-06,
+            "rel_frob_err": 8e-06,
+            "rank_spectrum_kl": 2.8e-05
+          }
+        },
+        {
+          "method": "svd_r2_f16",
+          "genome_bytes": 23040,
+          "gzip_bytes": 21352,
+          "ratio_vs_raw_ab": 0.0625,
+          "ratio_vs_dense_f32": 0.001322,
+          "under_10kb": false,
+          "exact": {
+            "cosine_sim": 0.818732,
+            "rel_frob_err": 0.574176,
+            "rank_spectrum_kl": 15.722187
+          },
+          "family_n": 8,
+          "sigma_dev": 0.02,
+          "family_mean": {
+            "cosine_sim": 0.818571,
+            "rel_frob_err": 0.574406,
+            "rank_spectrum_kl": 13.860301
+          },
+          "family_std": {
+            "cosine_sim": 3e-06,
+            "rel_frob_err": 4e-06,
+            "rank_spectrum_kl": 7.3e-05
+          }
+        },
+        {
+          "method": "dna_r2_int8",
+          "genome_bytes": 11536,
+          "gzip_bytes": 10408,
+          "ratio_vs_raw_ab": 0.03129,
+          "ratio_vs_dense_f32": 0.000662,
+          "under_10kb": false,
+          "exact": {
+            "cosine_sim": 0.818683,
+            "rel_frob_err": 0.574246,
+            "rank_spectrum_kl": 15.722187
+          },
+          "family_n": 8,
+          "sigma_dev": 0.02,
+          "family_mean": {
+            "cosine_sim": 0.818518,
+            "rel_frob_err": 0.574482,
+            "rank_spectrum_kl": 13.860295
+          },
+          "family_std": {
+            "cosine_sim": 5e-06,
+            "rel_frob_err": 7e-06,
+            "rank_spectrum_kl": 0.000119
+          }
+        },
+        {
+          "method": "dna_r4_int8",
+          "genome_bytes": 23056,
+          "gzip_bytes": 19966,
+          "ratio_vs_raw_ab": 0.06254,
+          "ratio_vs_dense_f32": 0.001323,
+          "under_10kb": false,
+          "exact": {
+            "cosine_sim": 0.88368,
+            "rel_frob_err": 0.468092,
+            "rank_spectrum_kl": 11.986193
+          },
+          "family_n": 8,
+          "sigma_dev": 0.02,
+          "family_mean": {
+            "cosine_sim": 0.883503,
+            "rel_frob_err": 0.468425,
+            "rank_spectrum_kl": 10.572966
+          },
+          "family_std": {
+            "cosine_sim": 3e-06,
+            "rel_frob_err": 7e-06,
+            "rank_spectrum_kl": 0.000121
+          }
+        },
+        {
+          "method": "dna_dct_k45_int8",
+          "genome_bytes": 2039,
+          "gzip_bytes": 1731,
+          "ratio_vs_raw_ab": 0.00553,
+          "ratio_vs_dense_f32": 0.000117,
+          "under_10kb": true,
+          "exact": {
+            "cosine_sim": 0.023809,
+            "rel_frob_err": 0.999717,
+            "rank_spectrum_kl": 0.05223
+          },
+          "family_n": 8,
+          "sigma_dev": 0.02,
+          "family_mean": {
+            "cosine_sim": 0.023803,
+            "rel_frob_err": 0.999717,
+            "rank_spectrum_kl": 0.059441
+          },
+          "family_std": {
+            "cosine_sim": 9e-06,
+            "rel_frob_err": 0.0,
+            "rank_spectrum_kl": 2.5e-05
+          }
+        },
+        {
+          "method": "dna_dct_k64_int8",
+          "genome_bytes": 4110,
+          "gzip_bytes": 3354,
+          "ratio_vs_raw_ab": 0.01115,
+          "ratio_vs_dense_f32": 0.000236,
+          "under_10kb": true,
+          "exact": {
+            "cosine_sim": 0.030698,
+            "rel_frob_err": 0.999529,
+            "rank_spectrum_kl": 0.034269
+          },
+          "family_n": 8,
+          "sigma_dev": 0.02,
+          "family_mean": {
+            "cosine_sim": 0.030685,
+            "rel_frob_err": 0.999529,
+            "rank_spectrum_kl": 0.04099
+          },
+          "family_std": {
+            "cosine_sim": 9e-06,
+            "rel_frob_err": 0.0,
+            "rank_spectrum_kl": 2.1e-05
+          }
+        }
+      ],
+      "cross_layer_benchmarks": [
+        {
+          "proj_type": "mlp.down_proj",
+          "shape": [
+            896,
+            4864
+          ],
+          "n_layers": 24,
+          "k_shared": 2,
+          "genome_bytes": 11640,
+          "gzip_bytes": 10427,
+          "under_10kb": false,
+          "group_raw_ab_bytes": 8847360,
+          "group_dense_f32_bytes": 418381824,
+          "ratio_vs_raw_ab": 0.00132,
+          "ratio_vs_dense_f32": 2.78e-05,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.063391,
+            "rel_frob_err": 0.978057,
+            "rank_spectrum_kl": 14.201112
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 2,
+            "mean": {
+              "cosine_sim": 0.059954,
+              "rel_frob_err": 0.974464,
+              "rank_spectrum_kl": 1.572487
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 1,
+            "mean": {
+              "cosine_sim": 0.031043,
+              "rel_frob_err": 0.986126,
+              "rank_spectrum_kl": 0.770942
+            }
+          },
+          "winner_cosine": "shared_dna"
+        },
+        {
+          "proj_type": "mlp.down_proj",
+          "shape": [
+            896,
+            4864
+          ],
+          "n_layers": 24,
+          "k_shared": 4,
+          "genome_bytes": 23448,
+          "gzip_bytes": 20726,
+          "under_10kb": false,
+          "group_raw_ab_bytes": 8847360,
+          "group_dense_f32_bytes": 418381824,
+          "ratio_vs_raw_ab": 0.00265,
+          "ratio_vs_dense_f32": 5.6e-05,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.131898,
+            "rel_frob_err": 0.952269,
+            "rank_spectrum_kl": 15.387546
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 4,
+            "mean": {
+              "cosine_sim": 0.104127,
+              "rel_frob_err": 0.961787,
+              "rank_spectrum_kl": 3.31193
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 2,
+            "mean": {
+              "cosine_sim": 0.059957,
+              "rel_frob_err": 0.974461,
+              "rank_spectrum_kl": 1.572487
+            }
+          },
+          "winner_cosine": "shared_dna"
+        },
+        {
+          "proj_type": "mlp.down_proj",
+          "shape": [
+            896,
+            4864
+          ],
+          "n_layers": 24,
+          "k_shared": 8,
+          "genome_bytes": 47640,
+          "gzip_bytes": 41575,
+          "under_10kb": false,
+          "group_raw_ab_bytes": 8847360,
+          "group_dense_f32_bytes": 418381824,
+          "ratio_vs_raw_ab": 0.00538,
+          "ratio_vs_dense_f32": 0.0001139,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.230488,
+            "rel_frob_err": 0.926276,
+            "rank_spectrum_kl": 10.926275
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 8,
+            "mean": {
+              "cosine_sim": 0.184991,
+              "rel_frob_err": 0.940612,
+              "rank_spectrum_kl": 6.859458
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 4,
+            "mean": {
+              "cosine_sim": 0.104133,
+              "rel_frob_err": 0.961782,
+              "rank_spectrum_kl": 3.31193
+            }
+          },
+          "winner_cosine": "shared_dna"
+        },
+        {
+          "proj_type": "mlp.gate_proj",
+          "shape": [
+            4864,
+            896
+          ],
+          "n_layers": 24,
+          "k_shared": 2,
+          "genome_bytes": 11640,
+          "gzip_bytes": 10704,
+          "under_10kb": false,
+          "group_raw_ab_bytes": 8847360,
+          "group_dense_f32_bytes": 418381824,
+          "ratio_vs_raw_ab": 0.00132,
+          "ratio_vs_dense_f32": 2.78e-05,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.053335,
+            "rel_frob_err": 0.988407,
+            "rank_spectrum_kl": 13.398665
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 2,
+            "mean": {
+              "cosine_sim": 0.056621,
+              "rel_frob_err": 0.977795,
+              "rank_spectrum_kl": 1.617403
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 1,
+            "mean": {
+              "cosine_sim": 0.028813,
+              "rel_frob_err": 0.988432,
+              "rank_spectrum_kl": 0.804789
+            }
+          },
+          "winner_cosine": "per_layer_svd"
+        },
+        {
+          "proj_type": "mlp.gate_proj",
+          "shape": [
+            4864,
+            896
+          ],
+          "n_layers": 24,
+          "k_shared": 4,
+          "genome_bytes": 23448,
+          "gzip_bytes": 21100,
+          "under_10kb": false,
+          "group_raw_ab_bytes": 8847360,
+          "group_dense_f32_bytes": 418381824,
+          "ratio_vs_raw_ab": 0.00265,
+          "ratio_vs_dense_f32": 5.6e-05,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.110193,
+            "rel_frob_err": 0.973004,
+            "rank_spectrum_kl": 12.717242
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 4,
+            "mean": {
+              "cosine_sim": 0.103423,
+              "rel_frob_err": 0.963409,
+              "rank_spectrum_kl": 3.335497
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 2,
+            "mean": {
+              "cosine_sim": 0.056624,
+              "rel_frob_err": 0.977792,
+              "rank_spectrum_kl": 1.617403
+            }
+          },
+          "winner_cosine": "shared_dna"
+        },
+        {
+          "proj_type": "mlp.gate_proj",
+          "shape": [
+            4864,
+            896
+          ],
+          "n_layers": 24,
+          "k_shared": 8,
+          "genome_bytes": 47640,
+          "gzip_bytes": 42059,
+          "under_10kb": false,
+          "group_raw_ab_bytes": 8847360,
+          "group_dense_f32_bytes": 418381824,
+          "ratio_vs_raw_ab": 0.00538,
+          "ratio_vs_dense_f32": 0.0001139,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.217924,
+            "rel_frob_err": 0.940223,
+            "rank_spectrum_kl": 10.972817
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 8,
+            "mean": {
+              "cosine_sim": 0.207001,
+              "rel_frob_err": 0.926996,
+              "rank_spectrum_kl": 6.664225
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 4,
+            "mean": {
+              "cosine_sim": 0.103429,
+              "rel_frob_err": 0.963404,
+              "rank_spectrum_kl": 3.335497
+            }
+          },
+          "winner_cosine": "shared_dna"
+        },
+        {
+          "proj_type": "mlp.up_proj",
+          "shape": [
+            4864,
+            896
+          ],
+          "n_layers": 24,
+          "k_shared": 2,
+          "genome_bytes": 11640,
+          "gzip_bytes": 10946,
+          "under_10kb": false,
+          "group_raw_ab_bytes": 8847360,
+          "group_dense_f32_bytes": 418381824,
+          "ratio_vs_raw_ab": 0.00132,
+          "ratio_vs_dense_f32": 2.78e-05,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.056892,
+            "rel_frob_err": 0.982788,
+            "rank_spectrum_kl": 10.895786
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 2,
+            "mean": {
+              "cosine_sim": 0.053569,
+              "rel_frob_err": 0.98045,
+              "rank_spectrum_kl": 1.650932
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 1,
+            "mean": {
+              "cosine_sim": 0.027762,
+              "rel_frob_err": 0.989404,
+              "rank_spectrum_kl": 0.815581
+            }
+          },
+          "winner_cosine": "shared_dna"
+        },
+        {
+          "proj_type": "mlp.up_proj",
+          "shape": [
+            4864,
+            896
+          ],
+          "n_layers": 24,
+          "k_shared": 4,
+          "genome_bytes": 23448,
+          "gzip_bytes": 21429,
+          "under_10kb": false,
+          "group_raw_ab_bytes": 8847360,
+          "group_dense_f32_bytes": 418381824,
+          "ratio_vs_raw_ab": 0.00265,
+          "ratio_vs_dense_f32": 5.6e-05,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.107564,
+            "rel_frob_err": 0.971639,
+            "rank_spectrum_kl": 13.683437
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 4,
+            "mean": {
+              "cosine_sim": 0.099483,
+              "rel_frob_err": 0.966642,
+              "rank_spectrum_kl": 3.377273
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 2,
+            "mean": {
+              "cosine_sim": 0.053572,
+              "rel_frob_err": 0.980448,
+              "rank_spectrum_kl": 1.650932
+            }
+          },
+          "winner_cosine": "shared_dna"
+        },
+        {
+          "proj_type": "mlp.up_proj",
+          "shape": [
+            4864,
+            896
+          ],
+          "n_layers": 24,
+          "k_shared": 8,
+          "genome_bytes": 47640,
+          "gzip_bytes": 42267,
+          "under_10kb": false,
+          "group_raw_ab_bytes": 8847360,
+          "group_dense_f32_bytes": 418381824,
+          "ratio_vs_raw_ab": 0.00538,
+          "ratio_vs_dense_f32": 0.0001139,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.225913,
+            "rel_frob_err": 0.933407,
+            "rank_spectrum_kl": 11.72455
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 8,
+            "mean": {
+              "cosine_sim": 0.20741,
+              "rel_frob_err": 0.926168,
+              "rank_spectrum_kl": 6.653743
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 4,
+            "mean": {
+              "cosine_sim": 0.099489,
+              "rel_frob_err": 0.966637,
+              "rank_spectrum_kl": 3.377273
+            }
+          },
+          "winner_cosine": "shared_dna"
+        },
+        {
+          "proj_type": "self_attn.k_proj",
+          "shape": [
+            128,
+            896
+          ],
+          "n_layers": 24,
+          "k_shared": 2,
+          "genome_bytes": 2168,
+          "gzip_bytes": 1886,
+          "under_10kb": true,
+          "group_raw_ab_bytes": 1572864,
+          "group_dense_f32_bytes": 11010048,
+          "ratio_vs_raw_ab": 0.00138,
+          "ratio_vs_dense_f32": 0.0001969,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.059846,
+            "rel_frob_err": 0.993091,
+            "rank_spectrum_kl": 17.326029
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 2,
+            "mean": {
+              "cosine_sim": 0.053603,
+              "rel_frob_err": 0.980288,
+              "rank_spectrum_kl": 1.621777
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 1,
+            "mean": {
+              "cosine_sim": 0.028655,
+              "rel_frob_err": 0.988583,
+              "rank_spectrum_kl": 0.785724
+            }
+          },
+          "winner_cosine": "shared_dna"
+        },
+        {
+          "proj_type": "self_attn.k_proj",
+          "shape": [
+            128,
+            896
+          ],
+          "n_layers": 24,
+          "k_shared": 4,
+          "genome_bytes": 4504,
+          "gzip_bytes": 3782,
+          "under_10kb": true,
+          "group_raw_ab_bytes": 1572864,
+          "group_dense_f32_bytes": 11010048,
+          "ratio_vs_raw_ab": 0.00286,
+          "ratio_vs_dense_f32": 0.0004091,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.124902,
+            "rel_frob_err": 0.983647,
+            "rank_spectrum_kl": 12.663578
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 4,
+            "mean": {
+              "cosine_sim": 0.098824,
+              "rel_frob_err": 0.96695,
+              "rank_spectrum_kl": 3.334449
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 2,
+            "mean": {
+              "cosine_sim": 0.053605,
+              "rel_frob_err": 0.980287,
+              "rank_spectrum_kl": 1.621777
+            }
+          },
+          "winner_cosine": "shared_dna"
+        },
+        {
+          "proj_type": "self_attn.k_proj",
+          "shape": [
+            128,
+            896
+          ],
+          "n_layers": 24,
+          "k_shared": 8,
+          "genome_bytes": 9752,
+          "gzip_bytes": 8010,
+          "under_10kb": true,
+          "group_raw_ab_bytes": 1572864,
+          "group_dense_f32_bytes": 11010048,
+          "ratio_vs_raw_ab": 0.0062,
+          "ratio_vs_dense_f32": 0.0008857,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.235587,
+            "rel_frob_err": 0.954899,
+            "rank_spectrum_kl": 6.876045
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 9,
+            "mean": {
+              "cosine_sim": 0.209252,
+              "rel_frob_err": 0.934881,
+              "rank_spectrum_kl": 7.657086
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 4,
+            "mean": {
+              "cosine_sim": 0.098828,
+              "rel_frob_err": 0.966947,
+              "rank_spectrum_kl": 3.334449
+            }
+          },
+          "winner_cosine": "shared_dna"
+        },
+        {
+          "proj_type": "self_attn.o_proj",
+          "shape": [
+            896,
+            896
+          ],
+          "n_layers": 24,
+          "k_shared": 2,
+          "genome_bytes": 3704,
+          "gzip_bytes": 3405,
+          "under_10kb": true,
+          "group_raw_ab_bytes": 2752512,
+          "group_dense_f32_bytes": 77070336,
+          "ratio_vs_raw_ab": 0.00135,
+          "ratio_vs_dense_f32": 4.81e-05,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.075236,
+            "rel_frob_err": 0.991971,
+            "rank_spectrum_kl": 17.941552
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 2,
+            "mean": {
+              "cosine_sim": 0.061225,
+              "rel_frob_err": 0.972935,
+              "rank_spectrum_kl": 1.534457
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 1,
+            "mean": {
+              "cosine_sim": 0.028766,
+              "rel_frob_err": 0.988476,
+              "rank_spectrum_kl": 0.795065
+            }
+          },
+          "winner_cosine": "shared_dna"
+        },
+        {
+          "proj_type": "self_attn.o_proj",
+          "shape": [
+            896,
+            896
+          ],
+          "n_layers": 24,
+          "k_shared": 4,
+          "genome_bytes": 7576,
+          "gzip_bytes": 6855,
+          "under_10kb": true,
+          "group_raw_ab_bytes": 2752512,
+          "group_dense_f32_bytes": 77070336,
+          "ratio_vs_raw_ab": 0.00275,
+          "ratio_vs_dense_f32": 9.83e-05,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.146016,
+            "rel_frob_err": 0.96951,
+            "rank_spectrum_kl": 13.696714
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 4,
+            "mean": {
+              "cosine_sim": 0.110127,
+              "rel_frob_err": 0.956617,
+              "rank_spectrum_kl": 3.216282
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 2,
+            "mean": {
+              "cosine_sim": 0.061228,
+              "rel_frob_err": 0.972932,
+              "rank_spectrum_kl": 1.534457
+            }
+          },
+          "winner_cosine": "shared_dna"
+        },
+        {
+          "proj_type": "self_attn.o_proj",
+          "shape": [
+            896,
+            896
+          ],
+          "n_layers": 24,
+          "k_shared": 8,
+          "genome_bytes": 15896,
+          "gzip_bytes": 14133,
+          "under_10kb": false,
+          "group_raw_ab_bytes": 2752512,
+          "group_dense_f32_bytes": 77070336,
+          "ratio_vs_raw_ab": 0.00578,
+          "ratio_vs_dense_f32": 0.0002063,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.282957,
+            "rel_frob_err": 0.925241,
+            "rank_spectrum_kl": 7.898064
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 8,
+            "mean": {
+              "cosine_sim": 0.201406,
+              "rel_frob_err": 0.929313,
+              "rank_spectrum_kl": 6.668752
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 4,
+            "mean": {
+              "cosine_sim": 0.110133,
+              "rel_frob_err": 0.956612,
+              "rank_spectrum_kl": 3.216282
+            }
+          },
+          "winner_cosine": "shared_dna"
+        },
+        {
+          "proj_type": "self_attn.q_proj",
+          "shape": [
+            896,
+            896
+          ],
+          "n_layers": 24,
+          "k_shared": 2,
+          "genome_bytes": 3704,
+          "gzip_bytes": 3414,
+          "under_10kb": true,
+          "group_raw_ab_bytes": 2752512,
+          "group_dense_f32_bytes": 77070336,
+          "ratio_vs_raw_ab": 0.00135,
+          "ratio_vs_dense_f32": 4.81e-05,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.064141,
+            "rel_frob_err": 0.980597,
+            "rank_spectrum_kl": 15.790964
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 2,
+            "mean": {
+              "cosine_sim": 0.059744,
+              "rel_frob_err": 0.974739,
+              "rank_spectrum_kl": 1.560233
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 1,
+            "mean": {
+              "cosine_sim": 0.029297,
+              "rel_frob_err": 0.987961,
+              "rank_spectrum_kl": 0.783721
+            }
+          },
+          "winner_cosine": "shared_dna"
+        },
+        {
+          "proj_type": "self_attn.q_proj",
+          "shape": [
+            896,
+            896
+          ],
+          "n_layers": 24,
+          "k_shared": 4,
+          "genome_bytes": 7576,
+          "gzip_bytes": 6719,
+          "under_10kb": true,
+          "group_raw_ab_bytes": 2752512,
+          "group_dense_f32_bytes": 77070336,
+          "ratio_vs_raw_ab": 0.00275,
+          "ratio_vs_dense_f32": 9.83e-05,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.126247,
+            "rel_frob_err": 0.964843,
+            "rank_spectrum_kl": 16.371077
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 4,
+            "mean": {
+              "cosine_sim": 0.110303,
+              "rel_frob_err": 0.957601,
+              "rank_spectrum_kl": 3.232428
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 2,
+            "mean": {
+              "cosine_sim": 0.059747,
+              "rel_frob_err": 0.974736,
+              "rank_spectrum_kl": 1.560233
+            }
+          },
+          "winner_cosine": "shared_dna"
+        },
+        {
+          "proj_type": "self_attn.q_proj",
+          "shape": [
+            896,
+            896
+          ],
+          "n_layers": 24,
+          "k_shared": 8,
+          "genome_bytes": 15896,
+          "gzip_bytes": 13713,
+          "under_10kb": false,
+          "group_raw_ab_bytes": 2752512,
+          "group_dense_f32_bytes": 77070336,
+          "ratio_vs_raw_ab": 0.00578,
+          "ratio_vs_dense_f32": 0.0002063,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.244408,
+            "rel_frob_err": 0.924645,
+            "rank_spectrum_kl": 9.087903
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 8,
+            "mean": {
+              "cosine_sim": 0.209727,
+              "rel_frob_err": 0.924139,
+              "rank_spectrum_kl": 6.598621
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 4,
+            "mean": {
+              "cosine_sim": 0.110308,
+              "rel_frob_err": 0.957597,
+              "rank_spectrum_kl": 3.232428
+            }
+          },
+          "winner_cosine": "shared_dna"
+        },
+        {
+          "proj_type": "self_attn.v_proj",
+          "shape": [
+            128,
+            896
+          ],
+          "n_layers": 24,
+          "k_shared": 2,
+          "genome_bytes": 2168,
+          "gzip_bytes": 1851,
+          "under_10kb": true,
+          "group_raw_ab_bytes": 1572864,
+          "group_dense_f32_bytes": 11010048,
+          "ratio_vs_raw_ab": 0.00138,
+          "ratio_vs_dense_f32": 0.0001969,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.067683,
+            "rel_frob_err": 0.989133,
+            "rank_spectrum_kl": 16.387427
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 2,
+            "mean": {
+              "cosine_sim": 0.056843,
+              "rel_frob_err": 0.977595,
+              "rank_spectrum_kl": 1.585384
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 1,
+            "mean": {
+              "cosine_sim": 0.028791,
+              "rel_frob_err": 0.988453,
+              "rank_spectrum_kl": 0.781666
+            }
+          },
+          "winner_cosine": "shared_dna"
+        },
+        {
+          "proj_type": "self_attn.v_proj",
+          "shape": [
+            128,
+            896
+          ],
+          "n_layers": 24,
+          "k_shared": 4,
+          "genome_bytes": 4504,
+          "gzip_bytes": 3750,
+          "under_10kb": true,
+          "group_raw_ab_bytes": 1572864,
+          "group_dense_f32_bytes": 11010048,
+          "ratio_vs_raw_ab": 0.00286,
+          "ratio_vs_dense_f32": 0.0004091,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.145379,
+            "rel_frob_err": 0.975023,
+            "rank_spectrum_kl": 12.190195
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 4,
+            "mean": {
+              "cosine_sim": 0.109912,
+              "rel_frob_err": 0.958509,
+              "rank_spectrum_kl": 3.223156
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 2,
+            "mean": {
+              "cosine_sim": 0.056846,
+              "rel_frob_err": 0.977593,
+              "rank_spectrum_kl": 1.585384
+            }
+          },
+          "winner_cosine": "shared_dna"
+        },
+        {
+          "proj_type": "self_attn.v_proj",
+          "shape": [
+            128,
+            896
+          ],
+          "n_layers": 24,
+          "k_shared": 8,
+          "genome_bytes": 9752,
+          "gzip_bytes": 7910,
+          "under_10kb": true,
+          "group_raw_ab_bytes": 1572864,
+          "group_dense_f32_bytes": 11010048,
+          "ratio_vs_raw_ab": 0.0062,
+          "ratio_vs_dense_f32": 0.0008857,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.265172,
+            "rel_frob_err": 0.931569,
+            "rank_spectrum_kl": 6.373111
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 9,
+            "mean": {
+              "cosine_sim": 0.234726,
+              "rel_frob_err": 0.915705,
+              "rank_spectrum_kl": 7.393553
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 4,
+            "mean": {
+              "cosine_sim": 0.109917,
+              "rel_frob_err": 0.958504,
+              "rank_spectrum_kl": 3.223156
+            }
+          },
+          "winner_cosine": "shared_dna"
+        }
+      ]
+    },
+    "nemotron35_lightning": {
+      "repo": "sleepyeldrazi/Nemotron-3.5-Lightning-30B-A3B-REAP-20B-LoRA-IQ4NL",
+      "commit_sha": "ff3b3fdd2db0b9cdcfd4b3d77edc91915c24d9d3",
+      "license": "openmdw-1.1",
+      "adapter_model_sha256": "d774d7737f173a7949437866d1d33678019d7f5bab6233359bb81fe3c2204560",
+      "adapter_model_bytes": 27743176,
+      "adapter_config": {
+        "r": 8,
+        "lora_alpha": 16,
+        "target_modules": [
+          "mixer.o_proj",
+          "mixer.out_proj",
+          "mixer.q_proj",
+          "mixer.in_proj",
+          "mixer.shared_experts.up_proj",
+          "mixer.v_proj",
+          "mixer.k_proj",
+          "mixer.shared_experts.down_proj"
+        ],
+        "base_model_name_or_path": "sleepyeldrazi/Nemotron-3.5-Lightning-30B-A3B-REAP-20B",
+        "peft_type": "LORA"
+      },
+      "n_layers": 116,
+      "total_raw_ab_bytes": 27711488,
+      "total_dense_f32_bytes": 5958500352,
+      "sample_tensor_names": [
+        "base_model.model.model.layers.0.mixer.in_proj.lora_A.weight",
+        "base_model.model.model.layers.0.mixer.out_proj.lora_A.weight",
+        "base_model.model.model.layers.1.mixer.shared_experts.down_proj.lora_A.weight",
+        "base_model.model.model.layers.1.mixer.shared_experts.up_proj.lora_A.weight"
+      ],
+      "single_layer_benchmarks": [
+        {
+          "method": "svd_r1_f32",
+          "genome_bytes": 51968,
+          "gzip_bytes": 48265,
+          "ratio_vs_raw_ab": 0.125,
+          "ratio_vs_dense_f32": 0.000469,
+          "under_10kb": false,
+          "exact": {
+            "cosine_sim": 0.767639,
+            "rel_frob_err": 0.640883,
+            "rank_spectrum_kl": 16.838792
+          },
+          "family_n": 8,
+          "sigma_dev": 0.02,
+          "family_mean": {
+            "cosine_sim": 0.767485,
+            "rel_frob_err": 0.641067,
+            "rank_spectrum_kl": 13.24203
+          },
+          "family_std": {
+            "cosine_sim": 3e-06,
+            "rel_frob_err": 3e-06,
+            "rank_spectrum_kl": 1.9e-05
+          }
+        },
+        {
+          "method": "svd_r1_f16",
+          "genome_bytes": 25984,
+          "gzip_bytes": 24077,
+          "ratio_vs_raw_ab": 0.0625,
+          "ratio_vs_dense_f32": 0.000235,
+          "under_10kb": false,
+          "exact": {
+            "cosine_sim": 0.767638,
+            "rel_frob_err": 0.640883,
+            "rank_spectrum_kl": 16.838792
+          },
+          "family_n": 8,
+          "sigma_dev": 0.02,
+          "family_mean": {
+            "cosine_sim": 0.767483,
+            "rel_frob_err": 0.641069,
+            "rank_spectrum_kl": 13.242002
+          },
+          "family_std": {
+            "cosine_sim": 2e-06,
+            "rel_frob_err": 3e-06,
+            "rank_spectrum_kl": 9e-06
+          }
+        },
+        {
+          "method": "dna_r1_int8",
+          "genome_bytes": 13008,
+          "gzip_bytes": 12079,
+          "ratio_vs_raw_ab": 0.03129,
+          "ratio_vs_dense_f32": 0.000117,
+          "under_10kb": false,
+          "exact": {
+            "cosine_sim": 0.767593,
+            "rel_frob_err": 0.640937,
+            "rank_spectrum_kl": 16.838792
+          },
+          "family_n": 8,
+          "sigma_dev": 0.02,
+          "family_mean": {
+            "cosine_sim": 0.76744,
+            "rel_frob_err": 0.641121,
+            "rank_spectrum_kl": 13.242019
+          },
+          "family_std": {
+            "cosine_sim": 2e-06,
+            "rel_frob_err": 2e-06,
+            "rank_spectrum_kl": 2.4e-05
+          }
+        },
+        {
+          "method": "svd_r2_f16",
+          "genome_bytes": 51968,
+          "gzip_bytes": 48122,
+          "ratio_vs_raw_ab": 0.125,
+          "ratio_vs_dense_f32": 0.000469,
+          "under_10kb": false,
+          "exact": {
+            "cosine_sim": 0.84931,
+            "rel_frob_err": 0.527894,
+            "rank_spectrum_kl": 12.934941
+          },
+          "family_n": 8,
+          "sigma_dev": 0.02,
+          "family_mean": {
+            "cosine_sim": 0.849139,
+            "rel_frob_err": 0.528169,
+            "rank_spectrum_kl": 10.200777
+          },
+          "family_std": {
+            "cosine_sim": 1e-06,
+            "rel_frob_err": 1e-06,
+            "rank_spectrum_kl": 2.1e-05
+          }
+        },
+        {
+          "method": "dna_r2_int8",
+          "genome_bytes": 26000,
+          "gzip_bytes": 23430,
+          "ratio_vs_raw_ab": 0.06254,
+          "ratio_vs_dense_f32": 0.000235,
+          "under_10kb": false,
+          "exact": {
+            "cosine_sim": 0.84925,
+            "rel_frob_err": 0.527991,
+            "rank_spectrum_kl": 12.934941
+          },
+          "family_n": 8,
+          "sigma_dev": 0.02,
+          "family_mean": {
+            "cosine_sim": 0.84908,
+            "rel_frob_err": 0.528264,
+            "rank_spectrum_kl": 10.200862
+          },
+          "family_std": {
+            "cosine_sim": 1e-06,
+            "rel_frob_err": 2e-06,
+            "rank_spectrum_kl": 5.7e-05
+          }
+        },
+        {
+          "method": "dna_r4_int8",
+          "genome_bytes": 51984,
+          "gzip_bytes": 44848,
+          "ratio_vs_raw_ab": 0.12504,
+          "ratio_vs_dense_f32": 0.000469,
+          "under_10kb": false,
+          "exact": {
+            "cosine_sim": 0.930751,
+            "rel_frob_err": 0.365653,
+            "rank_spectrum_kl": 7.30677
+          },
+          "family_n": 8,
+          "sigma_dev": 0.02,
+          "family_mean": {
+            "cosine_sim": 0.930566,
+            "rel_frob_err": 0.366126,
+            "rank_spectrum_kl": 5.151528
+          },
+          "family_std": {
+            "cosine_sim": 1e-06,
+            "rel_frob_err": 2e-06,
+            "rank_spectrum_kl": 4.6e-05
+          }
+        },
+        {
+          "method": "dna_dct_k45_int8",
+          "genome_bytes": 2039,
+          "gzip_bytes": 1768,
+          "ratio_vs_raw_ab": 0.0049,
+          "ratio_vs_dense_f32": 1.8e-05,
+          "under_10kb": true,
+          "exact": {
+            "cosine_sim": 0.008859,
+            "rel_frob_err": 0.999961,
+            "rank_spectrum_kl": 0.031437
+          },
+          "family_n": 8,
+          "sigma_dev": 0.02,
+          "family_mean": {
+            "cosine_sim": 0.008857,
+            "rel_frob_err": 0.999961,
+            "rank_spectrum_kl": 0.039957
+          },
+          "family_std": {
+            "cosine_sim": 4e-06,
+            "rel_frob_err": 0.0,
+            "rank_spectrum_kl": 6e-06
+          }
+        },
+        {
+          "method": "dna_dct_k64_int8",
+          "genome_bytes": 4110,
+          "gzip_bytes": 3284,
+          "ratio_vs_raw_ab": 0.00989,
+          "ratio_vs_dense_f32": 3.7e-05,
+          "under_10kb": true,
+          "exact": {
+            "cosine_sim": 0.01463,
+            "rel_frob_err": 0.999893,
+            "rank_spectrum_kl": 0.057253
+          },
+          "family_n": 8,
+          "sigma_dev": 0.02,
+          "family_mean": {
+            "cosine_sim": 0.014626,
+            "rel_frob_err": 0.999893,
+            "rank_spectrum_kl": 0.066157
+          },
+          "family_std": {
+            "cosine_sim": 3e-06,
+            "rel_frob_err": 0.0,
+            "rank_spectrum_kl": 7e-06
+          }
+        }
+      ],
+      "cross_layer_benchmarks": [
+        {
+          "proj_type": "mixer.in_proj",
+          "shape": [
+            10304,
+            2688
+          ],
+          "n_layers": 23,
+          "k_shared": 2,
+          "genome_bytes": 26100,
+          "gzip_bytes": 23856,
+          "under_10kb": false,
+          "group_raw_ab_bytes": 9562112,
+          "group_dense_f32_bytes": 2548137984,
+          "ratio_vs_raw_ab": 0.00273,
+          "ratio_vs_dense_f32": 1.02e-05,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.073098,
+            "rel_frob_err": 0.974757,
+            "rank_spectrum_kl": 5.90184
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 2,
+            "mean": {
+              "cosine_sim": 0.064182,
+              "rel_frob_err": 0.97159,
+              "rank_spectrum_kl": 1.498608
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 1,
+            "mean": {
+              "cosine_sim": 0.033376,
+              "rel_frob_err": 0.984386,
+              "rank_spectrum_kl": 0.732121
+            }
+          },
+          "winner_cosine": "shared_dna"
+        },
+        {
+          "proj_type": "mixer.out_proj",
+          "shape": [
+            2688,
+            4096
+          ],
+          "n_layers": 23,
+          "k_shared": 2,
+          "genome_bytes": 13684,
+          "gzip_bytes": 57,
+          "under_10kb": false,
+          "group_raw_ab_bytes": 4993024,
+          "group_dense_f32_bytes": 1012924416,
+          "ratio_vs_raw_ab": 0.00274,
+          "ratio_vs_dense_f32": 1.35e-05,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.0,
+            "rel_frob_err": 1.0,
+            "rank_spectrum_kl": 0.0
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 2,
+            "mean": {
+              "cosine_sim": 0.0,
+              "rel_frob_err": 1.0,
+              "rank_spectrum_kl": 0.0
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 1,
+            "mean": {
+              "cosine_sim": 0.0,
+              "rel_frob_err": 1.0,
+              "rank_spectrum_kl": 0.0
+            }
+          },
+          "winner_cosine": "per_layer_svd"
+        },
+        {
+          "proj_type": "mixer.out_proj",
+          "shape": [
+            2688,
+            4096
+          ],
+          "n_layers": 23,
+          "k_shared": 4,
+          "genome_bytes": 27528,
+          "gzip_bytes": 72,
+          "under_10kb": false,
+          "group_raw_ab_bytes": 4993024,
+          "group_dense_f32_bytes": 1012924416,
+          "ratio_vs_raw_ab": 0.00551,
+          "ratio_vs_dense_f32": 2.72e-05,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.0,
+            "rel_frob_err": 1.0,
+            "rank_spectrum_kl": 0.0
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 4,
+            "mean": {
+              "cosine_sim": 0.0,
+              "rel_frob_err": 1.0,
+              "rank_spectrum_kl": 0.0
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 2,
+            "mean": {
+              "cosine_sim": 0.0,
+              "rel_frob_err": 1.0,
+              "rank_spectrum_kl": 0.0
+            }
+          },
+          "winner_cosine": "per_layer_svd"
+        },
+        {
+          "proj_type": "shared_experts.down_proj",
+          "shape": [
+            2688,
+            3712
+          ],
+          "n_layers": 23,
+          "k_shared": 2,
+          "genome_bytes": 12916,
+          "gzip_bytes": 11833,
+          "under_10kb": false,
+          "group_raw_ab_bytes": 4710400,
+          "group_dense_f32_bytes": 917962752,
+          "ratio_vs_raw_ab": 0.00274,
+          "ratio_vs_dense_f32": 1.41e-05,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.236976,
+            "rel_frob_err": 0.958147,
+            "rank_spectrum_kl": 9.01836
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 2,
+            "mean": {
+              "cosine_sim": 0.078651,
+              "rel_frob_err": 0.950043,
+              "rank_spectrum_kl": 1.09879
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 1,
+            "mean": {
+              "cosine_sim": 0.039868,
+              "rel_frob_err": 0.973868,
+              "rank_spectrum_kl": 0.527882
+            }
+          },
+          "winner_cosine": "shared_dna"
+        },
+        {
+          "proj_type": "shared_experts.down_proj",
+          "shape": [
+            2688,
+            3712
+          ],
+          "n_layers": 23,
+          "k_shared": 4,
+          "genome_bytes": 25992,
+          "gzip_bytes": 23382,
+          "under_10kb": false,
+          "group_raw_ab_bytes": 4710400,
+          "group_dense_f32_bytes": 917962752,
+          "ratio_vs_raw_ab": 0.00552,
+          "ratio_vs_dense_f32": 2.83e-05,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.319178,
+            "rel_frob_err": 0.921227,
+            "rank_spectrum_kl": 6.094023
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 4,
+            "mean": {
+              "cosine_sim": 0.157695,
+              "rel_frob_err": 0.897748,
+              "rank_spectrum_kl": 2.181026
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 2,
+            "mean": {
+              "cosine_sim": 0.078654,
+              "rel_frob_err": 0.950037,
+              "rank_spectrum_kl": 1.09879
+            }
+          },
+          "winner_cosine": "shared_dna"
+        },
+        {
+          "proj_type": "shared_experts.up_proj",
+          "shape": [
+            3712,
+            2688
+          ],
+          "n_layers": 23,
+          "k_shared": 2,
+          "genome_bytes": 12916,
+          "gzip_bytes": 11655,
+          "under_10kb": false,
+          "group_raw_ab_bytes": 4710400,
+          "group_dense_f32_bytes": 917962752,
+          "ratio_vs_raw_ab": 0.00274,
+          "ratio_vs_dense_f32": 1.41e-05,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.074123,
+            "rel_frob_err": 0.969269,
+            "rank_spectrum_kl": 9.442466
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 2,
+            "mean": {
+              "cosine_sim": 0.050128,
+              "rel_frob_err": 0.983436,
+              "rank_spectrum_kl": 1.706147
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 1,
+            "mean": {
+              "cosine_sim": 0.021128,
+              "rel_frob_err": 0.994522,
+              "rank_spectrum_kl": 0.900699
+            }
+          },
+          "winner_cosine": "shared_dna"
+        },
+        {
+          "proj_type": "shared_experts.up_proj",
+          "shape": [
+            3712,
+            2688
+          ],
+          "n_layers": 23,
+          "k_shared": 4,
+          "genome_bytes": 25992,
+          "gzip_bytes": 22929,
+          "under_10kb": false,
+          "group_raw_ab_bytes": 4710400,
+          "group_dense_f32_bytes": 917962752,
+          "ratio_vs_raw_ab": 0.00552,
+          "ratio_vs_dense_f32": 2.83e-05,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.1482,
+            "rel_frob_err": 0.942355,
+            "rank_spectrum_kl": 8.862152
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 4,
+            "mean": {
+              "cosine_sim": 0.11191,
+              "rel_frob_err": 0.957619,
+              "rank_spectrum_kl": 3.249042
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 2,
+            "mean": {
+              "cosine_sim": 0.050133,
+              "rel_frob_err": 0.983432,
+              "rank_spectrum_kl": 1.706147
+            }
+          },
+          "winner_cosine": "shared_dna"
+        },
+        {
+          "proj_type": "mixer.k_proj",
+          "shape": [
+            256,
+            2688
+          ],
+          "n_layers": 6,
+          "k_shared": 2,
+          "genome_bytes": 5936,
+          "gzip_bytes": 5481,
+          "under_10kb": true,
+          "group_raw_ab_bytes": 565248,
+          "group_dense_f32_bytes": 16515072,
+          "ratio_vs_raw_ab": 0.0105,
+          "ratio_vs_dense_f32": 0.0003594,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.236197,
+            "rel_frob_err": 0.90067,
+            "rank_spectrum_kl": 8.069428
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 2,
+            "mean": {
+              "cosine_sim": 0.175203,
+              "rel_frob_err": 0.950027,
+              "rank_spectrum_kl": 6.719658
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 1,
+            "mean": {
+              "cosine_sim": 0.092303,
+              "rel_frob_err": 0.972107,
+              "rank_spectrum_kl": 3.301309
+            }
+          },
+          "winner_cosine": "shared_dna"
+        },
+        {
+          "proj_type": "mixer.k_proj",
+          "shape": [
+            256,
+            2688
+          ],
+          "n_layers": 6,
+          "k_shared": 4,
+          "genome_bytes": 11896,
+          "gzip_bytes": 10869,
+          "under_10kb": false,
+          "group_raw_ab_bytes": 565248,
+          "group_dense_f32_bytes": 16515072,
+          "ratio_vs_raw_ab": 0.02105,
+          "ratio_vs_dense_f32": 0.0007203,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.382115,
+            "rel_frob_err": 0.846339,
+            "rank_spectrum_kl": 11.946794
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 4,
+            "mean": {
+              "cosine_sim": 0.37241,
+              "rel_frob_err": 0.88369,
+              "rank_spectrum_kl": 13.193329
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 2,
+            "mean": {
+              "cosine_sim": 0.175212,
+              "rel_frob_err": 0.950022,
+              "rank_spectrum_kl": 6.719658
+            }
+          },
+          "winner_cosine": "shared_dna"
+        },
+        {
+          "proj_type": "mixer.k_proj",
+          "shape": [
+            256,
+            2688
+          ],
+          "n_layers": 6,
+          "k_shared": 8,
+          "genome_bytes": 23960,
+          "gzip_bytes": 21743,
+          "under_10kb": false,
+          "group_raw_ab_bytes": 565248,
+          "group_dense_f32_bytes": 16515072,
+          "ratio_vs_raw_ab": 0.04239,
+          "ratio_vs_dense_f32": 0.0014508,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.623153,
+            "rel_frob_err": 0.754233,
+            "rank_spectrum_kl": 2.696398
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 6,
+            "mean": {
+              "cosine_sim": 0.60957,
+              "rel_frob_err": 0.782673,
+              "rank_spectrum_kl": 19.10133
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 4,
+            "mean": {
+              "cosine_sim": 0.372429,
+              "rel_frob_err": 0.883677,
+              "rank_spectrum_kl": 13.193329
+            }
+          },
+          "winner_cosine": "shared_dna"
+        },
+        {
+          "proj_type": "mixer.o_proj",
+          "shape": [
+            2688,
+            4096
+          ],
+          "n_layers": 6,
+          "k_shared": 2,
+          "genome_bytes": 13616,
+          "gzip_bytes": 12586,
+          "under_10kb": false,
+          "group_raw_ab_bytes": 1302528,
+          "group_dense_f32_bytes": 264241152,
+          "ratio_vs_raw_ab": 0.01045,
+          "ratio_vs_dense_f32": 5.15e-05,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.303709,
+            "rel_frob_err": 0.843461,
+            "rank_spectrum_kl": 10.785382
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 2,
+            "mean": {
+              "cosine_sim": 0.300336,
+              "rel_frob_err": 0.809194,
+              "rank_spectrum_kl": 4.235509
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 1,
+            "mean": {
+              "cosine_sim": 0.144946,
+              "rel_frob_err": 0.915604,
+              "rank_spectrum_kl": 2.320991
+            }
+          },
+          "winner_cosine": "shared_dna"
+        },
+        {
+          "proj_type": "mixer.o_proj",
+          "shape": [
+            2688,
+            4096
+          ],
+          "n_layers": 6,
+          "k_shared": 4,
+          "genome_bytes": 27256,
+          "gzip_bytes": 24594,
+          "under_10kb": false,
+          "group_raw_ab_bytes": 1302528,
+          "group_dense_f32_bytes": 264241152,
+          "ratio_vs_raw_ab": 0.02093,
+          "ratio_vs_dense_f32": 0.0001031,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.636161,
+            "rel_frob_err": 0.585664,
+            "rank_spectrum_kl": 6.617595
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 4,
+            "mean": {
+              "cosine_sim": 0.60324,
+              "rel_frob_err": 0.610874,
+              "rank_spectrum_kl": 8.48561
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 2,
+            "mean": {
+              "cosine_sim": 0.300349,
+              "rel_frob_err": 0.809167,
+              "rank_spectrum_kl": 4.235509
+            }
+          },
+          "winner_cosine": "shared_dna"
+        },
+        {
+          "proj_type": "mixer.q_proj",
+          "shape": [
+            4096,
+            2688
+          ],
+          "n_layers": 6,
+          "k_shared": 2,
+          "genome_bytes": 13616,
+          "gzip_bytes": 12598,
+          "under_10kb": false,
+          "group_raw_ab_bytes": 1302528,
+          "group_dense_f32_bytes": 264241152,
+          "ratio_vs_raw_ab": 0.01045,
+          "ratio_vs_dense_f32": 5.15e-05,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.29608,
+            "rel_frob_err": 0.817086,
+            "rank_spectrum_kl": 6.446829
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 2,
+            "mean": {
+              "cosine_sim": 0.237011,
+              "rel_frob_err": 0.900363,
+              "rank_spectrum_kl": 5.891657
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 1,
+            "mean": {
+              "cosine_sim": 0.112204,
+              "rel_frob_err": 0.956573,
+              "rank_spectrum_kl": 3.038362
+            }
+          },
+          "winner_cosine": "shared_dna"
+        },
+        {
+          "proj_type": "mixer.q_proj",
+          "shape": [
+            4096,
+            2688
+          ],
+          "n_layers": 6,
+          "k_shared": 4,
+          "genome_bytes": 27256,
+          "gzip_bytes": 24868,
+          "under_10kb": false,
+          "group_raw_ab_bytes": 1302528,
+          "group_dense_f32_bytes": 264241152,
+          "ratio_vs_raw_ab": 0.02093,
+          "ratio_vs_dense_f32": 0.0001031,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.55645,
+            "rel_frob_err": 0.6978,
+            "rank_spectrum_kl": 7.893428
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 4,
+            "mean": {
+              "cosine_sim": 0.498453,
+              "rel_frob_err": 0.773246,
+              "rank_spectrum_kl": 11.329223
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 2,
+            "mean": {
+              "cosine_sim": 0.237024,
+              "rel_frob_err": 0.90035,
+              "rank_spectrum_kl": 5.891657
+            }
+          },
+          "winner_cosine": "shared_dna"
+        },
+        {
+          "proj_type": "mixer.v_proj",
+          "shape": [
+            256,
+            2688
+          ],
+          "n_layers": 6,
+          "k_shared": 2,
+          "genome_bytes": 5936,
+          "gzip_bytes": 5493,
+          "under_10kb": true,
+          "group_raw_ab_bytes": 565248,
+          "group_dense_f32_bytes": 16515072,
+          "ratio_vs_raw_ab": 0.0105,
+          "ratio_vs_dense_f32": 0.0003594,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.305,
+            "rel_frob_err": 0.800854,
+            "rank_spectrum_kl": 7.734099
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 2,
+            "mean": {
+              "cosine_sim": 0.227097,
+              "rel_frob_err": 0.910047,
+              "rank_spectrum_kl": 5.963151
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 1,
+            "mean": {
+              "cosine_sim": 0.119927,
+              "rel_frob_err": 0.949072,
+              "rank_spectrum_kl": 2.923371
+            }
+          },
+          "winner_cosine": "shared_dna"
+        },
+        {
+          "proj_type": "mixer.v_proj",
+          "shape": [
+            256,
+            2688
+          ],
+          "n_layers": 6,
+          "k_shared": 4,
+          "genome_bytes": 11896,
+          "gzip_bytes": 10829,
+          "under_10kb": false,
+          "group_raw_ab_bytes": 565248,
+          "group_dense_f32_bytes": 16515072,
+          "ratio_vs_raw_ab": 0.02105,
+          "ratio_vs_dense_f32": 0.0007203,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.564913,
+            "rel_frob_err": 0.67888,
+            "rank_spectrum_kl": 10.598589
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 4,
+            "mean": {
+              "cosine_sim": 0.502541,
+              "rel_frob_err": 0.762788,
+              "rank_spectrum_kl": 10.955544
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 2,
+            "mean": {
+              "cosine_sim": 0.227106,
+              "rel_frob_err": 0.910039,
+              "rank_spectrum_kl": 5.963151
+            }
+          },
+          "winner_cosine": "shared_dna"
+        },
+        {
+          "proj_type": "mixer.v_proj",
+          "shape": [
+            256,
+            2688
+          ],
+          "n_layers": 6,
+          "k_shared": 8,
+          "genome_bytes": 23960,
+          "gzip_bytes": 21654,
+          "under_10kb": false,
+          "group_raw_ab_bytes": 565248,
+          "group_dense_f32_bytes": 16515072,
+          "ratio_vs_raw_ab": 0.04239,
+          "ratio_vs_dense_f32": 0.0014508,
+          "shared_dna_int8_mean": {
+            "cosine_sim": 0.84286,
+            "rel_frob_err": 0.510101,
+            "rank_spectrum_kl": 3.759893
+          },
+          "equal_byte_per_layer_svd_r1_int8": {
+            "layers_covered": 6,
+            "mean": {
+              "cosine_sim": 0.802478,
+              "rel_frob_err": 0.566076,
+              "rank_spectrum_kl": 14.90554
+            }
+          },
+          "equal_byte_per_layer_svd_r1_f16": {
+            "layers_covered": 4,
+            "mean": {
+              "cosine_sim": 0.502562,
+              "rel_frob_err": 0.762761,
+              "rank_spectrum_kl": 10.955544
+            }
+          },
+          "winner_cosine": "shared_dna"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,261 @@
+{
+  "author": "Jarett Dunn (@staccoverflow)",
+  "baseline_er": {
+    "E": {
+      "mean": 4607.75,
+      "std": 63.71077224457415
+    },
+    "N": {
+      "mean": 428.0,
+      "std": 0.0
+    },
+    "clustering": {
+      "mean": 0.049705076264217496,
+      "std": 0.0014114269820000138
+    },
+    "deg_ks_vs_real": {
+      "mean": 0.3444801401869159,
+      "std": 0.01179758335977505
+    },
+    "deg_max": {
+      "mean": 36.8125,
+      "std": 2.7207248574598646
+    },
+    "deg_mean": {
+      "mean": 21.531542056074766,
+      "std": 0.29771388899333673
+    },
+    "deg_std": {
+      "mean": 4.564005709904947,
+      "std": 0.1263767482786484
+    },
+    "density": {
+      "mean": 0.025212578519993874,
+      "std": 0.0003486111112334157
+    },
+    "inhib_edge_frac": {
+      "mean": 0.059856662923346224,
+      "std": 0.0032992974752602527
+    },
+    "reciprocity": {
+      "mean": 0.025577044639679376,
+      "std": 0.0039935814720840485
+    },
+    "sensory_to_motor_path": {
+      "mean": 2.789698384421648,
+      "std": 0.019026509362776185
+    },
+    "sensory_to_motor_reach": {
+      "mean": 1.0,
+      "std": 0.0
+    },
+    "spectral_gap_norm_lap": {
+      "mean": 0.5945414379239082,
+      "std": 0.004514142498022271
+    },
+    "triad_030C": {
+      "mean": 378.5625,
+      "std": 23.34515139702461
+    },
+    "triad_030T": {
+      "mean": 1163.0,
+      "std": 52.58564442887431
+    }
+  },
+  "baseline_sbm_4block": {
+    "E": {
+      "mean": 4619.1875,
+      "std": 39.52091020902732
+    },
+    "N": {
+      "mean": 428.0,
+      "std": 0.0
+    },
+    "clustering": {
+      "mean": 0.06490634405054152,
+      "std": 0.0023689149041277798
+    },
+    "deg_ks_vs_real": {
+      "mean": 0.30140186915887845,
+      "std": 0.010049445405423633
+    },
+    "deg_max": {
+      "mean": 43.375,
+      "std": 2.496873044429772
+    },
+    "deg_mean": {
+      "mean": 21.58498831775701,
+      "std": 0.18467715050947298
+    },
+    "deg_std": {
+      "mean": 6.162158844466359,
+      "std": 0.257862513707483
+    },
+    "density": {
+      "mean": 0.025275161964586665,
+      "std": 0.00021624959076050723
+    },
+    "inhib_edge_frac": {
+      "mean": 0.04898545380425712,
+      "std": 0.002924140428744724
+    },
+    "reciprocity": {
+      "mean": 0.03861128977025784,
+      "std": 0.004221849656918636
+    },
+    "sensory_to_motor_path": {
+      "mean": 2.725366241756223,
+      "std": 0.010321886403137444
+    },
+    "sensory_to_motor_reach": {
+      "mean": 0.9997197309417041,
+      "std": 0.001085477395237508
+    },
+    "spectral_gap_norm_lap": {
+      "mean": 0.32688539661467075,
+      "std": 0.026566622031540817
+    },
+    "triad_030C": {
+      "mean": 420.9375,
+      "std": 18.160633076795534
+    },
+    "triad_030T": {
+      "mean": 1472.375,
+      "std": 73.52114916811352
+    }
+  },
+  "genome_meta": {
+    "N": 428,
+    "chem_directed_edges": 4601,
+    "compression_vs_dense_both_raw": 307.74,
+    "compression_vs_dense_both_zlib": 551.14,
+    "compression_vs_dense_chem_raw": 153.87,
+    "compression_vs_sparse_raw": 9.84,
+    "dense_both_float32_bytes": 1465472,
+    "dense_chem_float32_bytes": 732736,
+    "dna_sha256": "96ea29c25548e535e25905dbe2e037bc69862d2b31fbbffec251e87b6d488c06",
+    "gap_undirected_edges": 1257,
+    "hyper": {
+      "homeo_target": 0.25,
+      "mod_gain": 1.5,
+      "sigma_chem": 0.014263063967227936,
+      "sigma_gap": 0.007949775159358978,
+      "stdp_lr": 0.015,
+      "tau_chem": 0.30612948536872864,
+      "tau_gap": 0.18411554396152496,
+      "wave_amp": 0.35,
+      "wave_steps": 120
+    },
+    "inhib_neuron_count": 26,
+    "n_family": 16,
+    "neuronal_node_count": 428,
+    "pair_bytes": 9524,
+    "parent_A_bytes": 4762,
+    "parent_A_sha256": "5f910ba2cda8d4335e51cba3d4c8d381ce71648e3f10fb1c7b3d86c52a25baee",
+    "parent_B_bytes": 4762,
+    "parent_B_sha256": "959f75e9a65f7a2082da58f38b04e2c26e13320690fc199a1ac2e8835ac84601",
+    "rank_chem": 4,
+    "rank_gap": 2,
+    "raw_bytes": 4762,
+    "raw_edge_type_counts": {
+      "chemical": 4681,
+      "electrical": 2698
+    },
+    "raw_node_count": 448,
+    "sc_Uc": 0.01129027921706438,
+    "sc_Ug": 0.01050463318824768,
+    "sc_Vc": 0.01734325662255287,
+    "source_file": "openworm/c302/data/herm_full_edgelist.csv",
+    "source_license": "MIT License (OpenWorm 2024)",
+    "source_sha256": "142693f17556148d7f962835b18ac6dd5af18b7467eef61815ebc1dd5474c0ca",
+    "sparse_coo_8B_per_edge_bytes": 46864,
+    "type_counts": {
+      "0": 73,
+      "1": 114,
+      "2": 223,
+      "3": 18
+    },
+    "zlib_bytes": 2659
+  },
+  "genomic_family": {
+    "E": {
+      "mean": 4623.25,
+      "std": 14.677789343085696
+    },
+    "N": {
+      "mean": 428.0,
+      "std": 0.0
+    },
+    "clustering": {
+      "mean": 0.617535337805748,
+      "std": 0.004924462826351469
+    },
+    "deg_ks_vs_real": {
+      "mean": 0.31410630841121495,
+      "std": 0.0031959796478153186
+    },
+    "deg_max": {
+      "mean": 209.125,
+      "std": 1.79843682124227
+    },
+    "deg_mean": {
+      "mean": 21.60397196261682,
+      "std": 0.06858780066862481
+    },
+    "deg_std": {
+      "mean": 32.22461063759019,
+      "std": 0.06588106190230773
+    },
+    "density": {
+      "mean": 0.025297391056928364,
+      "std": 8.0313583921106e-05
+    },
+    "inhib_edge_frac": {
+      "mean": 0.016668371936744968,
+      "std": 0.00046785750732445937
+    },
+    "reciprocity": {
+      "mean": 0.18633940139290897,
+      "std": 0.001856000452453311
+    },
+    "sensory_to_motor_path": {
+      "mean": 2.353207515508152,
+      "std": 0.013079490071245764
+    },
+    "sensory_to_motor_reach": {
+      "mean": 0.5176799864856563,
+      "std": 0.009607667079248728
+    },
+    "spectral_gap_norm_lap": {
+      "mean": 0.1817881567403674,
+      "std": 0.0021712811453629276
+    },
+    "triad_030C": {
+      "mean": 18.75,
+      "std": 3.418698582794336
+    },
+    "triad_030T": {
+      "mean": 9054.125,
+      "std": 187.29284389693055
+    }
+  },
+  "n_family": 16,
+  "real_celegans": {
+    "E": 4601,
+    "N": 428,
+    "clustering": 0.31725776195526123,
+    "deg_ks_vs_real": 0.0,
+    "deg_max": 105,
+    "deg_mean": 21.5,
+    "deg_std": 15.82003048309267,
+    "density": 0.025175644028103045,
+    "inhib_edge_frac": 0.05759617474462073,
+    "reciprocity": 0.2921104107802652,
+    "sensory_to_motor_path": 2.846270447798901,
+    "sensory_to_motor_reach": 0.9726027397260274,
+    "spectral_gap_norm_lap": 0.12973417341709137,
+    "triad_030C": 158,
+    "triad_030T": 2913
+  },
+  "seed_base": 20261230
+}

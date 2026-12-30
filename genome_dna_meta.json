@@ -1,0 +1,53 @@
+{
+  "N": 428,
+  "chem_directed_edges": 4601,
+  "compression_vs_dense_both_raw": 307.74,
+  "compression_vs_dense_both_zlib": 551.14,
+  "compression_vs_dense_chem_raw": 153.87,
+  "compression_vs_sparse_raw": 9.84,
+  "dense_both_float32_bytes": 1465472,
+  "dense_chem_float32_bytes": 732736,
+  "dna_sha256": "96ea29c25548e535e25905dbe2e037bc69862d2b31fbbffec251e87b6d488c06",
+  "gap_undirected_edges": 1257,
+  "hyper": {
+    "homeo_target": 0.25,
+    "mod_gain": 1.5,
+    "sigma_chem": 0.014263063967227936,
+    "sigma_gap": 0.007949775159358978,
+    "stdp_lr": 0.015,
+    "tau_chem": 0.30612948536872864,
+    "tau_gap": 0.18411554396152496,
+    "wave_amp": 0.35,
+    "wave_steps": 120
+  },
+  "inhib_neuron_count": 26,
+  "n_family": 16,
+  "neuronal_node_count": 428,
+  "pair_bytes": 9524,
+  "parent_A_bytes": 4762,
+  "parent_A_sha256": "5f910ba2cda8d4335e51cba3d4c8d381ce71648e3f10fb1c7b3d86c52a25baee",
+  "parent_B_bytes": 4762,
+  "parent_B_sha256": "959f75e9a65f7a2082da58f38b04e2c26e13320690fc199a1ac2e8835ac84601",
+  "rank_chem": 4,
+  "rank_gap": 2,
+  "raw_bytes": 4762,
+  "raw_edge_type_counts": {
+    "chemical": 4681,
+    "electrical": 2698
+  },
+  "raw_node_count": 448,
+  "sc_Uc": 0.01129027921706438,
+  "sc_Ug": 0.01050463318824768,
+  "sc_Vc": 0.01734325662255287,
+  "source_file": "openworm/c302/data/herm_full_edgelist.csv",
+  "source_license": "MIT License (OpenWorm 2024)",
+  "source_sha256": "142693f17556148d7f962835b18ac6dd5af18b7467eef61815ebc1dd5474c0ca",
+  "sparse_coo_8B_per_edge_bytes": 46864,
+  "type_counts": {
+    "0": 73,
+    "1": 114,
+    "2": 223,
+    "3": 18
+  },
+  "zlib_bytes": 2659
+}
