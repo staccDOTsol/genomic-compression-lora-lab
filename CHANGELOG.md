@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-30T02:46Z
+- Fix `REAL_LORA_BACKWARDS_PHASE2.md:54` rounding bound (`|inter_cos| <= 0.0020` -> `<= 0.0021` for `self_attn.k_proj` `inter_parent_cos_mean = +0.002037`) and link Phase 2 artifacts from `README.md`.
+- Changed files: `REAL_LORA_BACKWARDS_PHASE2.md`, `README.md`, `CHANGELOG.md`, `SHA256SUMS.txt` (all other files untouched).
+- Verification: hygiene clean (zero em/en-dashes, zero forbidden strings); `SHA256SUMS.txt` recomputed (`31/31 OK`).
+
 ## 2026-12-30T02:38Z
 - Add `lora_backwards.py` and `qwen4_diploid_crossover.py` so every component of `genomic-compression-lora-lab` is reproducible from source scripts.
 - Changed files: `lora_backwards.py` (added), `qwen4_diploid_crossover.py` (added), `README.md`, `CHANGELOG.md`, `SHA256SUMS.txt` (all previously audited files untouched).

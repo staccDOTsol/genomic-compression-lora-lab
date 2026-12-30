@@ -51,4 +51,4 @@ Across **all 168/168 paired tensors** (`7` projection families x `24` layers, `k
 | `self_attn.q_proj` | 24 | `+0.0001 +/- 0.0021` | `0.5357` | **`0.8499`** | `14,368` |
 | `self_attn.v_proj` | 24 | `+0.0004 +/- 0.0033` | `0.6360` | **`0.8592`** | `8,224` |
 
-Every projection family across all 24 layers shows near-exact orthogonality between the two independent task adapters (`|inter_cos| <= 0.0020`), while convex factor blending tracks the linear midpoint at `0.7858 - 0.8740` cosine similarity.
+Every projection family across all 24 layers shows near-exact orthogonality between the two independent task adapters (`|inter_cos| <= 0.0021`), while convex factor blending tracks the linear midpoint at `0.7858 - 0.8740` cosine similarity.
